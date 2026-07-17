@@ -82,7 +82,7 @@ with tab1:
             df_uji_beda.style.format({
                 'P_Value_ANOVA': '{:.5f}',
                 'P_Value_Kruskal': '{:.5f}'
-            }).applymap(color_pvalue, subset=['P_Value_ANOVA', 'P_Value_Kruskal']),
+            }).map(color_pvalue, subset=['P_Value_ANOVA', 'P_Value_Kruskal']),
             use_container_width=True,
             hide_index=True
         )
@@ -160,7 +160,7 @@ with tab2:
             df_korelasi_ops.style.format({
                 'Spearman_rho': '{:.3f}',
                 'P_Value': '{:.5f}'
-            }).applymap(color_pvalue_ops, subset=['P_Value']),
+            }).map(color_pvalue_ops, subset=['P_Value']),
             use_container_width=True,
             hide_index=True
         )
