@@ -1,0 +1,5 @@
+Variabel_Operasional,Spearman_rho,P_Value
+kunjungan_telemedicine_per_bulan,0.7714260995656775,8.510900695912445e-51
+rata_rata_waktu_respons_rujukan_menit,-0.28128529527346546,6.01489448436775e-06
+rata_rata_lama_rawat_hari,-0.08879013328411857,0.16078088153324918
+tingkat_keterisian_tempat_tidur_persen,0.024568860597496203,0.698490070783002
