@@ -1,0 +1,15 @@
+[theme]
+# Warna tombol dan aksen utama (Biru SYNAPSE)
+primaryColor="#185fa5"
+
+# Warna background utama halaman (Putih bersih)
+backgroundColor="#ffffff"
+
+# Warna background sidebar (Abu-abu kebiruan sangat muda)
+secondaryBackgroundColor="#f1f5f9"
+
+# Warna teks utama dan sidebar (Abu-abu gelap/Navy pucat)
+textColor="#0f172a"
+
+# Jenis font bawaan
+font="sans serif"
