@@ -1,29 +1,24 @@
 import streamlit as st
 import pandas as pd
 import os
+import plotly.express as px
 from lib.theme import setup
 from lib.data import load_stat_tables
 
 # 1. Setup Tema Halaman
 setup("Analisis Inferensial")
 
-# 2. Load Data Utama
+# 2. Load Semua Data Utama (Otomatis dari data.py)
 tables = load_stat_tables()
 df_korelasi_inv = tables.get('korelasi_inv', pd.DataFrame())
 df_korelasi_ops = tables.get('korelasi_ops', pd.DataFrame())
 df_regresi = tables.get('regresi', pd.DataFrame())
+df_uji_beda = tables.get('uji_beda', pd.DataFrame())
+df_satusehat = tables.get('satusehat', pd.DataFrame())
 
-# Load 2 Data Baru (Uji Beda & SatuSehat)
-df_uji_beda = pd.DataFrame()
-df_satusehat = pd.DataFrame()
-
-path_uji_beda = os.path.join("output", "tabel_uji_beda_kematangan.csv")
-path_satusehat = os.path.join("output", "tabel_dampak_satusehat.csv")
-
-if os.path.exists(path_uji_beda):
-    df_uji_beda = pd.read_csv(path_uji_beda)
-if os.path.exists(path_satusehat):
-    df_satusehat = pd.read_csv(path_satusehat)
+# Load Data Baru untuk Analisis ROI (Investment Gap)
+df_roi_gap = tables.get('roi_gap', pd.DataFrame())
+df_roi_scatter = tables.get('roi_scatter', pd.DataFrame())
 
 # Injeksi CSS Khusus untuk Insight Box
 st.markdown("""
@@ -55,7 +50,7 @@ st.markdown("---")
 tab1, tab2, tab3, tab4 = st.tabs(["🏢 1. Kesenjangan Struktural", "🏥 2. Dampak Operasional", "💰 3. Faktor Investasi", "🎯 4. Akar Masalah"])
 
 # ------------------------------------------
-# TAB 1: KESENJANGAN KELAS & KEPEMILIKAN (BARU)
+# TAB 1: KESENJANGAN KELAS & KEPEMILIKAN
 # ------------------------------------------
 with tab1:
     st.markdown("### Uji Ketimpangan Kematangan Digital (ANOVA)")
@@ -102,10 +97,9 @@ with tab1:
         st.warning("Menunggu data output/tabel_uji_beda_kematangan.csv")
 
 # ------------------------------------------
-# TAB 2: DAMPAK OPERASIONAL & SATUSEHAT (MERGE)
+# TAB 2: DAMPAK OPERASIONAL & SATUSEHAT
 # ------------------------------------------
 with tab2:
-    # Bagian A: SatuSehat
     st.markdown("### A. Uji Dampak Status Terhubung SatuSehat")
     
     with st.expander("📘 Panduan Metrik: Welch's T-Test (Unbalanced Data)"):
@@ -141,7 +135,6 @@ with tab2:
     
     st.markdown("---")
     
-    # Bagian B: Korelasi Skor terhadap Efisiensi Fisik
     st.markdown("### B. Uji Signifikansi Kematangan Digital Terhadap Layanan")
     
     with st.expander("📘 Panduan Metrik: Korelasi Spearman & P-Value"):
@@ -180,10 +173,10 @@ with tab2:
         st.warning("Menunggu data output/tabel_korelasi_operasional.csv")
 
 # ------------------------------------------
-# TAB 3: KORELASI INVESTASI (DULU TAB 1)
+# TAB 3: KORELASI INVESTASI & ROI GAP (BARU)
 # ------------------------------------------
 with tab3:
-    st.markdown("### Uji Faktor Pendorong Kematangan Digital")
+    st.markdown("### A. Uji Faktor Pendorong Kematangan Digital")
     
     with st.expander("📘 Panduan Membaca Metrik: Korelasi (Pearson & Spearman)"):
         st.markdown("""
@@ -219,8 +212,86 @@ with tab3:
         </div>
         """, unsafe_allow_html=True)
 
+    st.markdown("---")
+    
+    # ------------------------------------------
+    # BAGIAN B: INVESTMENT-TO-MATURITY GAP
+    # ------------------------------------------
+    st.markdown("### B. Audit Inefisiensi Anggaran (Investment-to-Maturity Gap)")
+    st.markdown("<p style='font-size: 14px; color: #475569;'>Visualisasi di bawah memetakan efisiensi modal terhadap hasil digitalisasi. Arahkan kursor pada area <b>blok merah muda (Kuadran Inefisiensi)</b> untuk melihat institusi yang menyerap anggaran di atas rata-rata namun menghasilkan skor digital di bawah rata-rata.</p>", unsafe_allow_html=True)
+    
+    # 1. Render Plotly Interaktif
+    if not df_roi_scatter.empty:
+        avg_budget = df_roi_scatter['anggaran_it_tahunan_juta_rupiah'].mean()
+        avg_score = df_roi_scatter['skor_kematangan_digital'].mean()
+        
+        # Buat Scatter Plot
+        fig = px.scatter(
+            df_roi_scatter, 
+            x='anggaran_it_tahunan_juta_rupiah', 
+            y='skor_kematangan_digital',
+            color='kelas_rumah_sakit',
+            hover_name='nama_rumah_sakit',
+            hover_data={
+                'anggaran_it_tahunan_juta_rupiah': ':.1f', 
+                'skor_kematangan_digital': ':.1f', 
+                'it_roi_index': ':.3f',
+                'kelas_rumah_sakit': False
+            },
+            color_discrete_sequence=px.colors.qualitative.Set1,
+            labels={
+                'anggaran_it_tahunan_juta_rupiah': 'Anggaran IT Tahunan (Juta Rupiah)',
+                'skor_kematangan_digital': 'Skor Kematangan Digital'
+            }
+        )
+        
+        # Tambah garis rata-rata (Threshold)
+        fig.add_vline(x=avg_budget, line_dash="dash", line_color="red", 
+                      annotation_text=f"Rata-rata (Rp {avg_budget:.1f} Juta)", 
+                      annotation_position="top right")
+        fig.add_hline(y=avg_score, line_dash="dash", line_color="orange", 
+                      annotation_text=f"Rata-rata Skor ({avg_score:.1f})", 
+                      annotation_position="bottom right")
+        
+        # Tambah blok warna merah muda (Kuadran Inefisiensi)
+        fig.add_shape(
+            type="rect",
+            x0=avg_budget, y0=df_roi_scatter['skor_kematangan_digital'].min() - 5,
+            x1=df_roi_scatter['anggaran_it_tahunan_juta_rupiah'].max() + 10, y1=avg_score,
+            fillcolor="red", opacity=0.1, line_width=0, layer="below"
+        )
+        
+        fig.update_layout(margin=dict(l=20, r=20, t=30, b=20), hovermode="closest")
+        st.plotly_chart(fig, use_container_width=True)
+
+    # 2. Render Tabel Top 5
+    if not df_roi_gap.empty:
+        st.markdown("**Tabel Peringkat 5 Institusi Paling Inefisien (Indeks ROI Terendah):**")
+        st.dataframe(
+            df_roi_gap.style.format({
+                'anggaran_it_tahunan_juta_rupiah': 'Rp {:.1f} Juta',
+                'skor_kematangan_digital': '{:.1f}',
+                'it_roi_index': '{:.4f}'
+            }),
+            use_container_width=True,
+            hide_index=True
+        )
+        
+        st.markdown("""
+        <div class="critical-box">
+            <div class="critical-title">⚠️ Bukti Empiris "Bakar Uang" (Inefisiensi Kapital)</div>
+            <div class="critical-text">
+                Meski regresi pada tab selanjutnya membuktikan anggaran adalah faktor terkuat, analisis ROI ini memberikan <i>warning</i> yang keras: <b>Injeksi finansial tidak otomatis menjamin suksesnya digitalisasi tanpa tata kelola (governance) yang ketat.</b>
+                <br><br>Institusi di dalam kuadran merah muda menderita kelumpuhan penyerapan teknologi (<i>Gap Investasi</i>). Kemenkes direkomendasikan melakukan audit investigatif terhadap daftar anomali ini untuk membongkar <i>bottleneck</i> struktural sebelum pencairan anggaran periode selanjutnya disetujui.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    if df_roi_scatter.empty and df_roi_gap.empty:
+        st.warning("Menunggu data output/tabel_roi_gap.csv dan data_roi_scatter.csv")
+
 # ------------------------------------------
-# TAB 4: REGRESI MULTIVARIAT (DULU TAB 3)
+# TAB 4: REGRESI MULTIVARIAT
 # ------------------------------------------
 with tab4:
     st.markdown("### Uji Pengaruh Prediktor Utama (Regresi Multivariat)")

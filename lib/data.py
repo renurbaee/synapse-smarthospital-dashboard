@@ -32,12 +32,14 @@ def load_stat_tables():
     tables = {}
     
     try:
-        # Load tabel-tabel inferensial
+        # Load tabel-tabel inferensial utama
         tables['uji_beda'] = pd.read_csv(os.path.join("output", "tabel_uji_beda_kematangan.csv"))
         tables['korelasi_inv'] = pd.read_csv(os.path.join("output", "tabel_korelasi_investasi.csv"))
         tables['regresi'] = pd.read_csv(os.path.join("output", "tabel_regresi_multivariat.csv"))
         tables['korelasi_ops'] = pd.read_csv(os.path.join("output", "tabel_korelasi_operasional.csv"))
-        tables['satusehat'] = pd.read_csv(os.path.join("output", "tabel_dampak_satusehat.csv"))
+        tables['satusehat'] = pd.read_csv(os.path.join("output", "tabel_dampak_satusehat.csv"))        
+        tables['roi_gap'] = pd.read_csv(os.path.join("output", "tabel_roi_gap.csv"))
+        tables['roi_scatter'] = pd.read_csv(os.path.join("output", "data_roi_scatter.csv"))
         
         # Load tabel klaster dan prioritas
         tables['profil_klaster'] = pd.read_csv(os.path.join("output", "tabel_profil_klaster.csv"))
