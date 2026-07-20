@@ -27,7 +27,7 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>🔬 Metodologi dan Transparansi Analisis</div>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>Metodologi dan Transparansi Analisis</div>", unsafe_allow_html=True)
 st.markdown("<p style='color:#64748b; font-size:14.5px;'>Penjelasan tujuh tahapan komprehensif di balik arsitektur analitik yang dilakukan. Setiap langkah pembersihan data, pengujian statistik, hingga <i>machine learning</i> dieksekusi dengan prinsip transparansi serta kehati-hatian metodologis yang sangat ketat.</p>", unsafe_allow_html=True)
 st.markdown("---")
 

@@ -68,7 +68,7 @@ col_masalah, col_temuan = st.columns(2)
 with col_masalah:
     st.markdown("""
     <div class="note-box">
-        <div class="note-title">🎯 Fenomena Pseudo-Digitalization</div>
+        <div class="note-title">Fenomena Pseudo-Digitalization</div>
         <div class="note-content">
             Transformasi kesehatan seringkali terjebak pada ilusi kepatuhan administratif. Masih marak ditemukan rumah sakit dengan investasi teknologi berskala raksasa, namun secara operasional tetap gagal mengurai antrean rujukan maupun kepadatan bangsal secara nyata. 
             <br><br>
@@ -80,7 +80,7 @@ with col_masalah:
 with col_temuan:
     st.markdown("""
     <div class="note-box note-box-warn">
-        <div class="note-title">💡 Rangkuman Temuan Eksekutif</div>
+        <div class="note-title">Rangkuman Temuan Eksekutif</div>
         <div class="note-content">
             Pengujian statistik multivariat membongkar empat realita krusial:
             <ul class="note-list">

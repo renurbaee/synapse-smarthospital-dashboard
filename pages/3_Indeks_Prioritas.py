@@ -36,7 +36,7 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>🎯 Indeks Prioritas dan Paradoks Geografis</div>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>Indeks Prioritas dan Paradoks Geografis</div>", unsafe_allow_html=True)
 st.markdown("<p style='color:#64748b; font-size:14.5px;'>Mengubah wawasan analitik menjadi tindakan nyata. Menentukan target rumah sakit yang paling membutuhkan intervensi darurat berupa inspeksi struktural dan injeksi anggaran secara adil serta terukur.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
@@ -86,7 +86,7 @@ if not df_prioritas.empty:
         hide_index=True
     )
 else:
-    st.warning("⚠️ Tabel rekapitulasi prioritas intervensi belum ditemukan pada direktori sistem.")
+    st.warning("Tabel rekapitulasi prioritas intervensi belum ditemukan pada direktori sistem.")
 
 st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
 

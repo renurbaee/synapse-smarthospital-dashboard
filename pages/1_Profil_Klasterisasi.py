@@ -113,7 +113,7 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>📊 Profil Klasterisasi Rumah Sakit</div>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>Profil Klasterisasi Rumah Sakit</div>", unsafe_allow_html=True)
 st.markdown("<p style='color:#64748b; font-size:14.5px;'>Memetakan profil rumah sakit ke dalam empat kuadran operasional menggunakan algoritma <b>K-Means Clustering</b> guna mengidentifikasi kesenjangan antara adopsi teknologi dan efisiensi layanan fisik.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
@@ -175,7 +175,7 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
     
     st.plotly_chart(fig_3d, use_container_width=True)
 else:
-    st.warning("⚠️ Dataset utama untuk visualisasi 3D tidak ditemukan. Pastikan Notebook komputasi telah dieksekusi secara utuh.")
+    st.warning("Dataset utama untuk visualisasi 3D tidak ditemukan. Pastikan Notebook komputasi telah dieksekusi secara utuh.")
 
 st.markdown("""
 <div style='background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px; margin-top:8px;'>
