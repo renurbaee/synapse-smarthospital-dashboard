@@ -110,7 +110,7 @@ st.markdown("---")
 # ==========================================
 # BAGIAN 2: KETERBATASAN ANALISIS (3 KOLOM)
 # ==========================================
-st.markdown("### 2. Deklarasi Keterbatasan Pemodelan")
+st.markdown("### 2. Deklarasi Keterbatasan Analisis")
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 col1, col2, col3 = st.columns(3)
