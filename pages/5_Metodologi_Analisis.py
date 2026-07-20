@@ -28,7 +28,7 @@ st.markdown("""
 # HEADER HALAMAN
 # ==========================================
 st.markdown("<div class='section-title' style='margin-top:0;'>🔬 Metodologi dan Transparansi Analisis</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'><i>Whitepaper</i> ini mendokumentasikan tujuh tahapan komprehensif di balik arsitektur analitik yang dilakukan. Setiap langkah pembersihan data, pengujian statistik, hingga <i>machine learning</i> dieksekusi dengan prinsip transparansi serta kehati-hatian metodologis yang sangat ketat.</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Penjelasan tujuh tahapan komprehensif di balik arsitektur analitik yang dilakukan. Setiap langkah pembersihan data, pengujian statistik, hingga <i>machine learning</i> dieksekusi dengan prinsip transparansi serta kehati-hatian metodologis yang sangat ketat.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
@@ -110,7 +110,7 @@ st.markdown("---")
 # ==========================================
 # BAGIAN 2: KETERBATASAN ANALISIS (3 KOLOM)
 # ==========================================
-st.markdown("### 2. Deklarasi Keterbatasan Pemodelan (Limitations)")
+st.markdown("### 2. Deklarasi Keterbatasan Pemodelan")
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 col1, col2, col3 = st.columns(3)
@@ -118,7 +118,7 @@ col1, col2, col3 = st.columns(3)
 with col1:
     st.markdown("""
     <div class="limit-card">
-        <div class="limit-title">⏳ 1. Sifat Ekstraksi Linier</div>
+        <div class="limit-title">1. Sifat Ekstraksi Linier</div>
         <div class="limit-text">
             Dataset Konsorsium yang dievaluasi bersifat <i>cross-sectional</i> atau merupakan potret rekaman pada satu titik waktu tunggal. Oleh karena itu, seluruh hasil regresi multivariat hanya menunjukkan kekuatan asosiasi empiris pada saat data ditarik, bukan sebuah jaminan kausalitas sebab-akibat mutlak berbasis runtun waktu.
         </div>
@@ -128,7 +128,7 @@ with col1:
 with col2:
     st.markdown("""
     <div class="limit-card">
-        <div class="limit-title">👻 2. Konsekuensi Imputasi Ganda</div>
+        <div class="limit-title">2. Konsekuensi Imputasi Ganda</div>
         <div class="limit-text">
             Pendekatan penanganan kekosongan data melalui jalur ganda memiliki konsekuensi tersendiri. Alur eliminasi <i>Listwise Deletion</i> mengurangi jumlah ketersediaan observasi pada sejumlah pengujian, sedangkan alur pengisian median memaksa asumsi bahwa entitas yang tidak utuh tersebut memiliki karakteristik yang homogen.
         </div>
@@ -138,7 +138,7 @@ with col2:
 with col3:
     st.markdown("""
     <div class="limit-card">
-        <div class="limit-title">🔢 3. Limitasi Indeks Ordinal</div>
+        <div class="limit-title">3. Limitasi Indeks Ordinal</div>
         <div class="limit-text">
             Indeks prioritas beroperasi sebagai metrik ordinal diskrit. Terdapat probabilitas munculnya skor akumulasi yang identik atau seri. Selain itu, rumah sakit dengan nilai keterpurukan paling ekstrem secara numerik akan tetap menerima bobot penalti yang ekuivalen dengan rumah sakit lain di dalam rentang pagar kuartil yang sama.
         </div>

@@ -47,7 +47,7 @@ st.markdown("---")
 # ==========================================
 # PEMBUATAN 4 TABS (ALUR CERITA DISESUAIKAN DENGAN LAPORAN)
 # ==========================================
-tab1, tab2, tab3, tab4 = st.tabs(["🏢 1. Ketimpangan Digital", "🏥 2. Realita Operasional", "💰 3. Realita Kapital", "🎯 4. Kebocoran Investasi"])
+tab1, tab2, tab3, tab4 = st.tabs(["1. Ketimpangan Digital", "2. Realita Operasional", "3. Realita Kapital", "4. Kebocoran Investasi"])
 
 # ------------------------------------------
 # TAB 1: KETIMPANGAN DIGITAL (ANOVA & KRUSKAL)

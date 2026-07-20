@@ -13,7 +13,7 @@ tables = load_stat_tables()
 df_profil = tables.get('profil_klaster', pd.DataFrame())
 
 st.markdown("<div class='section-title' style='margin-top:0;'>🏥 Audit Profil Rumah Sakit</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Lakukan pencarian spesifik untuk membedah performa tunggal rumah sakit dan membandingkannya secara langsung dengan standar klaster nasional tanpa harus mengolah data mentah.</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Pencarian spesifik untuk membedah performa tunggal rumah sakit dan membandingkannya secara langsung dengan standar klaster nasional tanpa harus mengolah data mentah.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns:

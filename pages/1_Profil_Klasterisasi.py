@@ -177,7 +177,7 @@ with col1:
     st.markdown(f"""
     <div class="cluster-card c-ideal">
         <div class="card-header">
-            <div class="cluster-title">🌟 1. Ideal (Smart Hospital)</div>
+            <div class="cluster-title">1. Ideal (Smart Hospital)</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Ideal / Smart Hospital')}</span>
@@ -192,7 +192,7 @@ with col1:
     st.markdown(f"""
     <div class="cluster-card c-pseudo">
         <div class="card-header">
-            <div class="cluster-title">🎭 2. Pseudo-Digital</div>
+            <div class="cluster-title">2. Pseudo-Digital</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Pseudo-Digital')}</span>
@@ -208,7 +208,7 @@ with col2:
     st.markdown(f"""
     <div class="cluster-card c-over">
         <div class="card-header">
-            <div class="cluster-title">⚙️ 3. Overcapacity</div>
+            <div class="cluster-title">3. Overcapacity</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Overcapacity')}</span>
@@ -223,7 +223,7 @@ with col2:
     st.markdown(f"""
     <div class="cluster-card c-laggard">
         <div class="card-header">
-            <div class="cluster-title">🚨 4. Inefisiensi Ganda</div>
+            <div class="cluster-title">4. Inefisiensi Ganda</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda')}</span> <!-- <-- Hapus (Laggard) di sini -->

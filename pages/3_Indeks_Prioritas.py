@@ -97,21 +97,21 @@ st.markdown("### 📌 Rekomendasi Manajerial Kementerian Kesehatan")
 
 st.markdown("""
 <div class="insight-box">
-    <div class="insight-title">🏥 1. Krisis Multidimensi Puncak (RS Permata Bunda 2)</div>
+    <div class="insight-title">1. Krisis Multidimensi Puncak (RS Permata Bunda 2)</div>
     <div class="insight-text">
         RS Permata Bunda 2 di Nusa Tenggara Barat menjadi target intervensi darurat <b>nomor satu nasional</b> melalui perolehan Skor Prioritas maksimal. Kondisi ini membuktikan bahwa rumah sakit tersebut secara empiris menanggung krisis berlapis, mencakup rasio keterisian bangsal pada kuartil terparah, waktu penanganan birokrasi pada kelompok paling lambat, sekaligus skor ketersediaan fasilitas digital pada kuartil paling tertinggal.
     </div>
 </div>
 
 <div class="insight-box">
-    <div class="insight-title">📍 2. Anomali Kedaruratan Spesifik Wilayah</div>
+    <div class="insight-title">2. Anomali Kedaruratan Spesifik Wilayah</div>
     <div class="insight-text">
         Pada matriks teratas juga ditemukan anomali kedaruratan yang berpusat pada krisis operasional spesifik. Di antaranya adalah kelumpuhan infrastruktur teknologi ekstrem yang menimpa <b>RS Karya Insani 5 di Kalimantan Utara</b>, serta krisis birokrasi penanganan sangat akut di <b>RS Bhakti Husada 2 Nusa Tenggara Timur</b> yang membutuhkan waktu tunggu sangat lama hanya untuk merespons rujukan satu orang pasien.
     </div>
 </div>
 
 <div class="insight-box">
-    <div class="insight-title">🗺️ 3. Bukti Empiris Paradoks Geografis</div>
+    <div class="insight-title">3. Bukti Empiris Paradoks Geografis</div>
     <div class="insight-text">
         Temuan makro paling krusial dari pemodelan ini adalah fakta bahwa seluruh peringkat lima teratas instansi paling kritis secara eksklusif berlokasi di wilayah luar Pulau Jawa. Indeks tersebut menegaskan secara gamblang bahwa krisis operasional dan ketertinggalan infrastruktur terakumulasi secara masif pada wilayah kepulauan terluar, memberikan peringatan keras bahwa standarisasi layanan selama ini masih sangat bias wilayah.
     </div>
