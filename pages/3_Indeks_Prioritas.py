@@ -37,7 +37,7 @@ st.markdown("""
 # HEADER HALAMAN
 # ==========================================
 st.markdown("<div class='section-title' style='margin-top:0;'>🎯 Indeks Prioritas dan Paradoks Geografis</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Mengubah wawasan analitik menjadi tindakan nyata. Menentukan target institusi yang paling membutuhkan intervensi darurat berupa inspeksi struktural dan injeksi anggaran secara adil serta terukur.</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Mengubah wawasan analitik menjadi tindakan nyata. Menentukan target rumah sakit yang paling membutuhkan intervensi darurat berupa inspeksi struktural dan injeksi anggaran secara adil serta terukur.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
@@ -50,7 +50,7 @@ with col1:
     <div class="header-card">
         <div class="header-title">🔍 Ruang Lingkup Analisis</div>
         <div class="header-text">
-            Fase preskriptif ini difokuskan secara eksklusif pada subset <b>74 institusi medis</b> yang terperangkap di dalam klaster <i>Inefisiensi Ganda</i>.<br><br>
+            Fase preskriptif ini difokuskan secara eksklusif pada subset <b>74 rumah sakit</b> yang terperangkap di dalam klaster <i>Inefisiensi Ganda</i>.<br><br>
             Tujuannya adalah memfilter populasi tersebut guna mengekstrak segelintir fasilitas dengan tingkat kedaruratan operasional paling ekstrem agar intervensi kementerian dapat dieksekusi secara presisi dan tepat sasaran.
         </div>
     </div>
@@ -77,7 +77,7 @@ st.markdown("<div style='height:24px'></div>", unsafe_allow_html=True)
 # 3. TABEL TOP 5 PRIORITAS
 # ==========================================
 st.markdown("### Tabel Target Eksekusi Utama (Top-5 Urgency)")
-st.markdown("Menyajikan daftar fasilitas kesehatan dengan nilai komposit tertinggi. Institusi yang mencapai batas maksimal **12 Poin** merupakan entitas yang terkonfirmasi menanggung tiga krisis operasional secara simultan.")
+st.markdown("Menyajikan daftar rumah sakit dengan nilai komposit tertinggi. Rumah sakit yang mencapai batas maksimal **12 Poin** merupakan entitas yang terkonfirmasi menanggung tiga krisis operasional secara simultan.")
 
 if not df_prioritas.empty:
     st.dataframe(
@@ -99,7 +99,7 @@ st.markdown("""
 <div class="insight-box">
     <div class="insight-title">🏥 1. Krisis Multidimensi Puncak (RS Permata Bunda 2)</div>
     <div class="insight-text">
-        RS Permata Bunda 2 di Nusa Tenggara Barat menjadi target intervensi darurat <b>nomor satu nasional</b> melalui perolehan Skor Prioritas maksimal. Kondisi ini membuktikan bahwa institusi tersebut secara empiris menanggung krisis berlapis, mencakup rasio keterisian bangsal pada kuartil terparah, waktu penanganan birokrasi pada kelompok paling lambat, sekaligus skor ketersediaan fasilitas digital pada kuartil paling tertinggal.
+        RS Permata Bunda 2 di Nusa Tenggara Barat menjadi target intervensi darurat <b>nomor satu nasional</b> melalui perolehan Skor Prioritas maksimal. Kondisi ini membuktikan bahwa rumah sakit tersebut secara empiris menanggung krisis berlapis, mencakup rasio keterisian bangsal pada kuartil terparah, waktu penanganan birokrasi pada kelompok paling lambat, sekaligus skor ketersediaan fasilitas digital pada kuartil paling tertinggal.
     </div>
 </div>
 
@@ -118,6 +118,6 @@ st.markdown("""
 </div>
 
 <div style='background-color:#f1f5f9; border-left:4px solid #475569; padding:16px 20px; border-radius:4px; margin-top:24px;'>
-    <b style='color:#334155;'>Kesimpulan Akhir:</b> Pendekatan matematis ini sukses mereduksi perdebatan subjektif terkait penentuan skala prioritas penanganan. Seluruh fasilitas kesehatan pada daftar di atas merupakan target absolut yang wajib segera mendapatkan <b>injeksi anggaran afirmasi serta pengawasan operasional secara ketat</b> sebelum ekosistem layanan medis mereka mengalami kelumpuhan total.
+    <b style='color:#334155;'>Kesimpulan Akhir:</b> Pendekatan matematis ini sukses mereduksi perdebatan subjektif terkait penentuan skala prioritas penanganan. Seluruh rumah sakit pada daftar di atas merupakan target absolut yang wajib segera mendapatkan <b>injeksi anggaran afirmasi serta pengawasan operasional secara ketat</b> sebelum ekosistem layanan medis mereka mengalami kelumpuhan total.
 </div>
 """, unsafe_allow_html=True)

@@ -41,7 +41,7 @@ st.markdown("""
 # HEADER HALAMAN
 # ==========================================
 st.markdown("<div class='section-title' style='margin-top:0;'>🔬 Analisis Inferensial dan Uji Hipotesis</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Validasi statistik multivariat guna memetakan disrupsi struktural, uji kepatuhan integrasi, serta evaluasi pengaruh investasi terhadap efisiensi operasional institusi medis.</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Validasi statistik multivariat guna memetakan disrupsi struktural, uji kepatuhan integrasi, serta evaluasi pengaruh investasi terhadap efisiensi operasional rumah sakit.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
@@ -88,7 +88,7 @@ with tab1:
             <div class="insight-text">
                 <ul>
                     <li><b>Jurang Kelas Layanan:</b> Pengujian statistik secara konsisten membuktikan adanya jurang digital yang tajam antar-kelas rumah sakit dengan <i>p-value</i> 0.00001, di mana tingkatan kelas layanan yang lebih tinggi secara mutlak mendominasi penguasaan teknologi.</li>
-                    <li><b>Menepis Mitos Kepemilikan:</b> Sebaliknya, pengujian berdasarkan kepemilikan menghasilkan <i>p-value</i> 0.39073, yang mengindikasikan tidak adanya perbedaan signifikan antar-latar belakang instansi. Fakta empiris ini secara lugas menepis mitos bahwa institusi swasta selalu lebih unggul secara teknologi.</li>
+                    <li><b>Menepis Mitos Kepemilikan:</b> Sebaliknya, pengujian berdasarkan kepemilikan menghasilkan <i>p-value</i> 0.39073, yang mengindikasikan tidak adanya perbedaan signifikan antar-latar belakang instansi. Fakta empiris ini secara lugas menepis mitos bahwa rumah sakit swasta selalu lebih unggul secara teknologi.</li>
                 </ul>
             </div>
         </div>
@@ -158,11 +158,11 @@ with tab2:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">🚀 Limitasi Fisik Institusi Kesehatan</div>
+            <div class="insight-title">🚀 Limitasi Fisik Rumah Sakit</div>
             <div class="insight-text">
                 <ul>
                     <li><b>Akselerasi Layanan Valid:</b> Ekosistem digital terbukti secara nyata memangkas birokrasi penanganan rujukan, terindikasi dari korelasi negatif yang signifikan pada angka -0.281, di mana semakin tinggi kematangan teknologi maka waktu tunggu pasien menjadi semakin singkat.</li>
-                    <li><b>Krisis Beban Ekstrem:</b> Pada spektrum sebaliknya, kecanggihan sistem informasi terbukti <b>gagal mengintervensi efisiensi beban fisik</b> fasilitas kesehatan. Hal tersebut divalidasi oleh tidak adanya hubungan yang signifikan terhadap durasi lama rawat inap (LOS) serta persentase keterisian bangsal (BOR). Krisis kepenuhan ranjang murni merupakan defisit infrastruktur medis dasar.</li>
+                    <li><b>Krisis Beban Ekstrem:</b> Pada spektrum sebaliknya, kecanggihan sistem informasi terbukti <b>gagal mengintervensi efisiensi beban fisik</b> rumah sakit. Hal tersebut divalidasi oleh tidak adanya hubungan yang signifikan terhadap durasi lama rawat inap (LOS) serta persentase keterisian bangsal (BOR). Krisis kepenuhan ranjang murni merupakan defisit infrastruktur medis dasar.</li>
                 </ul>
             </div>
         </div>
@@ -235,7 +235,7 @@ with tab3:
         <div class="insight-box">
             <div class="insight-title">🔗 Pembuktian Ganda Kekuatan Modal</div>
             <div class="insight-text">
-                Pengujian korelasi bivariat di atas berfungsi sebagai lapis validasi tambahan guna memperkuat temuan regresi sebelumnya. Hasil pengujian Pearson dan Spearman secara konsisten menegaskan bahwa seluruh metrik investasi memiliki korelasi positif yang sangat kuat terhadap skor kematangan digital. Anggaran teknologi tahunan secara absolut mencatatkan kekuatan korelasi tertinggi, membuktikan secara bivariat bahwa fondasi utama keberhasilan digitalisasi institusi kesehatan terletak mutlak pada likuiditas kapital, bukan sekadar ketersediaan perangkat keras.
+                Pengujian korelasi bivariat di atas berfungsi sebagai lapis validasi tambahan guna memperkuat temuan regresi sebelumnya. Hasil pengujian Pearson dan Spearman secara konsisten menegaskan bahwa seluruh metrik investasi memiliki korelasi positif yang sangat kuat terhadap skor kematangan digital. Anggaran teknologi tahunan secara absolut mencatatkan kekuatan korelasi tertinggi, membuktikan secara bivariat bahwa fondasi utama keberhasilan digitalisasi rumah sakit terletak mutlak pada likuiditas kapital, bukan sekadar ketersediaan perangkat keras.
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -245,7 +245,7 @@ with tab3:
 # ------------------------------------------
 with tab4:
     st.markdown("### Audit Kuadran Inefisiensi Anggaran Teknologi")
-    st.markdown("<p style='font-size: 14px; color: #475569;'>Visualisasi di bawah memetakan efisiensi injeksi modal terhadap hasil kematangan digital (<i>Investment-to-Maturity Gap</i>). Arahkan kursor pada area <b>blok merah muda</b> untuk melihat daftar institusi yang menyerap alokasi pendanaan jauh di atas rata-rata nasional namun secara paradoks mencatatkan skor digital di bawah rata-rata keseluruhan.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size: 14px; color: #475569;'>Visualisasi di bawah memetakan efisiensi injeksi modal terhadap hasil kematangan digital (<i>Investment-to-Maturity Gap</i>). Arahkan kursor pada area <b>blok merah muda</b> untuk melihat daftar rumah sakit yang menyerap alokasi pendanaan jauh di atas rata-rata nasional namun secara paradoks mencatatkan skor digital di bawah rata-rata keseluruhan.</p>", unsafe_allow_html=True)
     
     # 1. Render Plotly Interaktif
     if not df_roi_scatter.empty:
@@ -290,7 +290,7 @@ with tab4:
 
     # 2. Render Tabel Top 5
     if not df_roi_gap.empty:
-        st.markdown("**Rincian Fasilitas Kesehatan pada Kuadran Inefisiensi Terparah:**")
+        st.markdown("**Rincian Rumah Sakit pada Kuadran Inefisiensi Terparah:**")
         st.dataframe(
             df_roi_gap.style.format({
                 'anggaran_it_tahunan_juta_rupiah': 'Rp {:.1f} Juta',
@@ -305,7 +305,7 @@ with tab4:
         <div class="critical-box">
             <div class="critical-title">⚠️ Bukti Empiris Kebocoran Modal</div>
             <div class="critical-text">
-                Analisis spasial di atas secara nyata mengonfirmasi terjadinya kebocoran modal akibat lemahnya tata kelola manajerial. Fakta tersebut sekaligus memberikan peringatan keras kepada pembuat kebijakan bahwa <b>besarnya injeksi finansial tidak akan menjamin keberhasilan transformasi digital</b> apabila tidak diiringi dengan kesiapan struktural dan pengawasan operasional yang ketat. Seluruh institusi pada area merah muda direkomendasikan untuk menjalani audit investigatif secara menyeluruh.
+                Analisis spasial di atas secara nyata mengonfirmasi terjadinya kebocoran modal akibat lemahnya tata kelola manajerial. Fakta tersebut sekaligus memberikan peringatan keras kepada pembuat kebijakan bahwa <b>besarnya injeksi finansial tidak akan menjamin keberhasilan transformasi digital</b> apabila tidak diiringi dengan kesiapan struktural dan pengawasan operasional yang ketat. Seluruh rumah sakit pada area merah muda direkomendasikan untuk menjalani audit investigatif secara menyeluruh.
             </div>
         </div>
         """, unsafe_allow_html=True)

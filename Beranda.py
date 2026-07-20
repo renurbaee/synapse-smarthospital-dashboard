@@ -29,7 +29,7 @@ st.markdown("""
 <div class="hero-container">
     <div class="hero-title">🏥 Smart Hospital Analytics</div>
     <div class="hero-sub">
-        Platform preskriptif pemantauan efisiensi operasional dan kematangan digital institusi kesehatan. 
+        Platform preskriptif pemantauan efisiensi operasional dan kematangan digital rumah sakit. 
         Membantu pembuat kebijakan dalam <span class="hero-highlight">merumuskan intervensi infrastruktur dan alokasi anggaran penyehatan secara presisi berbasis bukti empiris.</span>
     </div>
 </div>
@@ -43,7 +43,7 @@ with c1:
     st.markdown(f"""
     <div class="stat-card" style="border-bottom-color:#185FA5;">
         <div class="stat-val">{df.shape[0]}</div>
-        <div class="stat-lbl">Institusi Medis Dianalisis</div>
+        <div class="stat-lbl">Rumah Sakit Dianalisis</div>
     </div>
     """, unsafe_allow_html=True)
 with c2:
@@ -70,7 +70,7 @@ with col_masalah:
     <div class="note-box">
         <div class="note-title">🎯 Fenomena Pseudo-Digitalization</div>
         <div class="note-content">
-            Transformasi kesehatan seringkali terjebak pada ilusi kepatuhan administratif. Masih marak ditemukan institusi medis dengan investasi teknologi berskala raksasa, namun secara operasional tetap gagal mengurai antrean rujukan maupun kepadatan bangsal secara nyata. 
+            Transformasi kesehatan seringkali terjebak pada ilusi kepatuhan administratif. Masih marak ditemukan rumah sakit dengan investasi teknologi berskala raksasa, namun secara operasional tetap gagal mengurai antrean rujukan maupun kepadatan bangsal secara nyata. 
             <br><br>
             Dasbor analitik ini dirancang secara khusus sebagai pusat kendali guna menjawab satu pertanyaan evaluatif yang sangat krusial: <b>"Apakah status kematangan digital benar-benar berdampak langsung pada akselerasi layanan pasien, atau sekadar wujud pemenuhan regulasi di atas kertas belaka?"</b>
         </div>
@@ -87,7 +87,7 @@ with col_temuan:
                 <li><span class="highlight-text">Dikotomi Digital:</span> Teknologi terbukti memangkas waktu rujukan, namun gagal total mengatasi krisis kapasitas fisik.</li>
                 <li><span class="highlight-text">Ilusi SatuSehat:</span> Status terhubung ke sistem pusat tidak memberikan percepatan layanan secara signifikan.</li>
                 <li><span class="highlight-text">Realita Kapital:</span> Anggaran finansial adalah penggerak mutlak, melampaui urgensi ketersediaan perangkat.</li>
-                <li><span class="highlight-text">Paradoks Geografis:</span> Lima institusi target darurat paling kritis seluruhnya berada di wilayah luar Pulau Jawa.</li>
+                <li><span class="highlight-text">Paradoks Geografis:</span> Lima rumah sakit target darurat paling kritis seluruhnya berada di wilayah luar Pulau Jawa.</li>
             </ul>
         </div>
     </div>
@@ -120,6 +120,6 @@ with step3:
     <div class="step-card" style="border-top-color: #d05a4e;">
         <div class="step-num">Modul 3</div>
         <div class="step-title">Skor Preskriptif</div>
-        <div class="step-desc">Mengkalkulasi komposit kedaruratan berbasis pembobotan <b>Kuartil</b> guna mengunci daftar spesifik institusi yang wajib menerima injeksi dana darurat.</div>
+        <div class="step-desc">Mengkalkulasi komposit kedaruratan berbasis pembobotan <b>Kuartil</b> guna mengunci daftar spesifik rumah sakit yang wajib menerima injeksi dana darurat.</div>
     </div>
     """, unsafe_allow_html=True)

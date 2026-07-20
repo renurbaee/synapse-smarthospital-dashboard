@@ -24,7 +24,7 @@ def get_tooltip_html(nama_klaster):
     # Nama klaster pada logika pencarian dipertahankan sesuai format CSV asli
     if not df_profil.empty and nama_klaster in df_profil['Nama_Klaster'].values:
         row = df_profil[df_profil['Nama_Klaster'] == nama_klaster].iloc[0]
-        return f"<span style='color:#94a3b8;'>Agregasi Rata-rata ({int(row['jumlah_rs'])} Institusi):</span><br>• Skor Digital: <b>{row['skor_kematangan_digital']}</b><br>• BOR Keterisian: <b>{row['tingkat_keterisian_tempat_tidur_persen']}%</b><br>• Waktu Respons: <b>{row['rata_rata_waktu_respons_rujukan_menit']} menit</b>"
+        return f"<span style='color:#94a3b8;'>Agregasi Rata-rata ({int(row['jumlah_rs'])} Rumah sakit):</span><br>• Skor Digital: <b>{row['skor_kematangan_digital']}</b><br>• BOR Keterisian: <b>{row['tingkat_keterisian_tempat_tidur_persen']}%</b><br>• Waktu Respons: <b>{row['rata_rata_waktu_respons_rujukan_menit']} menit</b>"
     return "Data agregasi tidak tersedia."
 
 # Injeksi CSS Khusus
@@ -113,8 +113,8 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>📊 Profil Klasterisasi Institusi Medis</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Memetakan profil fasilitas kesehatan ke dalam empat kuadran operasional menggunakan algoritma <b>K-Means Clustering</b> guna mengidentifikasi kesenjangan antara adopsi teknologi dan efisiensi layanan fisik.</p>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>📊 Profil Klasterisasi Rumah Sakit</div>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Memetakan profil rumah sakit ke dalam empat kuadran operasional menggunakan algoritma <b>K-Means Clustering</b> guna mengidentifikasi kesenjangan antara adopsi teknologi dan efisiensi layanan fisik.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
@@ -159,7 +159,7 @@ else:
 st.markdown("""
 <div style='background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px; margin-top:8px;'>
     <p style='font-size:13.5px; color:#334155; line-height:1.6; margin:0;'>
-        <b>Analisis Tata Ruang Visual:</b> <i>(Grafik bersifat interaktif, Anda dapat memutar, memperbesar, serta mengarahkan kursor pada titik penyebaran data)</i>. Proyeksi spasial tiga dimensi ini secara tegas memetakan profil operasional institusi. Pada area dasar-depan, gugusan Ideal tampil menonjol dengan skor digital matang dan kecepatan respons optimal. Tepat di atasnya, kelompok Pseudo-Digital melayang tinggi sebagai bukti nyata birokrasi penanganan yang lambat (Sumbu Z) meskipun infrastruktur IT diklasifikasikan sangat memadai. Pada sisi kedalaman matriks, kelompok Overcapacity menyebar menembus batas kritis daya tampung ranjang fisik (Sumbu Y). Sementara itu, gugusan Inefisiensi Ganda bertumpuk padat di sudut kiri-atas akibat kombinasi skor digital terendah dan respons terlambat, mengonfirmasi statusnya sebagai area kedaruratan tertinggi.
+        <b>Analisis Tata Ruang Visual:</b> <i>(Grafik bersifat interaktif, Anda dapat memutar, memperbesar, serta mengarahkan kursor pada titik penyebaran data)</i>. Proyeksi spasial tiga dimensi ini secara tegas memetakan profil operasional rumah sakit. Pada area dasar-depan, gugusan Ideal tampil menonjol dengan skor digital matang dan kecepatan respons optimal. Tepat di atasnya, kelompok Pseudo-Digital melayang tinggi sebagai bukti nyata birokrasi penanganan yang lambat (Sumbu Z) meskipun infrastruktur IT diklasifikasikan sangat memadai. Pada sisi kedalaman matriks, kelompok Overcapacity menyebar menembus batas kritis daya tampung ranjang fisik (Sumbu Y). Sementara itu, gugusan Inefisiensi Ganda bertumpuk padat di sudut kiri-atas akibat kombinasi skor digital terendah dan respons terlambat, mengonfirmasi statusnya sebagai area kedaruratan tertinggi.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -184,7 +184,7 @@ with col1:
             </div>
         </div>
         <div class="cluster-desc">
-            Institusi dengan standar keseimbangan optimal. Injeksi investasi digital dan manajemen operasional berhasil dikonversi menjadi waktu penanganan rujukan tercepat dengan tingkat keterisian bangsal yang stabil.
+            Rumah sakit dengan standar keseimbangan optimal. Injeksi investasi digital dan manajemen operasional berhasil dikonversi menjadi waktu penanganan rujukan tercepat dengan tingkat keterisian bangsal yang stabil.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -215,7 +215,7 @@ with col2:
             </div>
         </div>
         <div class="cluster-desc">
-            Mengindikasikan krisis beban fisik ekstrem dengan lonjakan rasio keterisian tertinggi. Institusi pada kuadran ini menuntut ekspansi fasilitas bangsal darurat dan penambahan dokter jaga, bukan instalasi perangkat lunak baru.
+            Mengindikasikan krisis beban fisik ekstrem dengan lonjakan rasio keterisian tertinggi. Rumah sakit pada kuadran ini menuntut ekspansi fasilitas bangsal darurat dan penambahan dokter jaga, bukan instalasi perangkat lunak baru.
         </div>
     </div>
     """, unsafe_allow_html=True)
