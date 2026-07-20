@@ -127,7 +127,7 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         'Ideal / Smart Hospital': '#2ca02c',       
         'Pseudo-Digital': '#1f77b4',               
         'Overcapacity': '#ff7f0e',                 
-        'Inefisiensi Ganda (Laggard)': '#d62728' 
+        'Inefisiensi Ganda': '#d62728' # <-- Hapus (Laggard) di sini
     }
     
     fig_3d = px.scatter_3d(
@@ -226,7 +226,7 @@ with col2:
             <div class="cluster-title">🚨 4. Inefisiensi Ganda</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
-                <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda (Laggard)')}</span>
+                <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda')}</span> <!-- <-- Hapus (Laggard) di sini -->
             </div>
         </div>
         <div class="cluster-desc">
