@@ -127,7 +127,7 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         'Ideal / Smart Hospital': '#2ca02c',       
         'Pseudo-Digital': '#1f77b4',               
         'Overcapacity': '#ff7f0e',                 
-        'Inefisiensi Ganda': '#d62728' # <-- Hapus (Laggard) di sini
+        'Inefisiensi Ganda': '#d62728' 
     }
     
     fig_3d = px.scatter_3d(
@@ -138,7 +138,21 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         color='nama_klaster',
         color_discrete_map=color_map,
         opacity=0.85,
-        hover_data={'nama_rumah_sakit': True, 'kelas_rumah_sakit': True, 'nama_klaster': False} 
+        hover_name='nama_rumah_sakit',
+        # PENGGANTI hover_data: Memaksa kelas RS jadi index 0 di customdata
+        custom_data=['kelas_rumah_sakit'] 
+    )
+    
+    # Menimpa tooltip default dengan Hovertemplate buatan sendiri
+    fig_3d.update_traces(
+        hovertemplate=(
+            "<b>%{hovertext}</b><br><br>"
+            "Kelas: <b>%{customdata[0]}</b><br>"
+            "Skor Digital: <b>%{x:.1f}</b><br>"
+            "BOR Keterisian: <b>%{y:.1f}%</b><br>"
+            "Waktu Respons: <b>%{z:.1f} menit</b>"
+            "<extra></extra>"
+        )
     )
     
     fig_3d.update_layout(
@@ -149,7 +163,14 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         ),
         margin=dict(l=0, r=0, b=0, t=0),
         legend_title_text='Diagnosis Klaster',
-        legend=dict(yanchor="top", y=0.99, xanchor="left", x=0.01)
+        legend=dict(yanchor="top", y=0.99, xanchor="left", x=0.01),
+        # Konfigurasi Tooltip (Hover) Tema Gelap Elegan
+        hoverlabel=dict(
+            bgcolor="#1e293b", 
+            font_size=13, 
+            font_color="white",
+            bordercolor="#1e293b"
+        )
     )
     
     st.plotly_chart(fig_3d, use_container_width=True)
@@ -226,7 +247,7 @@ with col2:
             <div class="cluster-title">4. Inefisiensi Ganda</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
-                <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda')}</span> <!-- <-- Hapus (Laggard) di sini -->
+                <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda')}</span>
             </div>
         </div>
         <div class="cluster-desc">
@@ -259,14 +280,26 @@ try:
         # Plot Elbow
         fig_elbow = px.line(df_eval, x='K', y='Inertia (WCSS)', markers=True, title="Elbow Method (Inertia)")
         fig_elbow.add_vline(x=4, line_dash="dot", line_color="red", annotation_text="Titik K=4")
-        fig_elbow.update_traces(line_color="teal")
+        fig_elbow.update_traces(
+            line_color="teal",
+            hovertemplate='<b>K: %{x}</b><br>Inertia: %{y:.4f}<extra></extra>' 
+        )
+        fig_elbow.update_layout(
+            hoverlabel=dict(bgcolor="#1e293b", font_size=13, font_color="white", bordercolor="#1e293b")
+        )
         st.plotly_chart(fig_elbow, use_container_width=True)
         
     with col_plot2:
         # Plot Silhouette
         fig_sil = px.line(df_eval, x='K', y='Silhouette Score', markers=True, title="Silhouette Score")
         fig_sil.add_vline(x=4, line_dash="dot", line_color="red", annotation_text="Titik K=4")
-        fig_sil.update_traces(line_color="coral")
+        fig_sil.update_traces(
+            line_color="coral",
+            hovertemplate='<b>K: %{x}</b><br>Silhouette Score: %{y:.4f}<extra></extra>' 
+        )
+        fig_sil.update_layout(
+            hoverlabel=dict(bgcolor="#1e293b", font_size=13, font_color="white", bordercolor="#1e293b")
+        )
         st.plotly_chart(fig_sil, use_container_width=True)
         
 except FileNotFoundError:
