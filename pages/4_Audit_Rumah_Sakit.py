@@ -25,13 +25,13 @@ if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns
     with col_filter1:
         # Dropdown Provinsi 
         list_provinsi = sorted(df_utama['provinsi'].dropna().unique())
-        selected_prov = st.selectbox("🗺️ Pilih Provinsi:", list_provinsi)
+        selected_prov = st.selectbox("Pilih Provinsi:", list_provinsi)
     
     with col_filter2:
         if selected_prov:
             df_filtered_prov = df_utama[df_utama['provinsi'] == selected_prov]
             list_rs = sorted(df_filtered_prov['nama_rumah_sakit'].dropna().unique())
-            selected_rs = st.selectbox("🏥 Pilih Rumah Sakit:", list_rs)
+            selected_rs = st.selectbox("Pilih Rumah Sakit:", list_rs)
 
     st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 
@@ -50,7 +50,7 @@ if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns
         # ==========================================
         # KARTU PROFIL DASAR
         # ==========================================
-        st.markdown(f"### 📋 Profil Operasional: {selected_rs}")
+        st.markdown(f"### Profil Operasional: {selected_rs}")
         
         c1, c2, c3, c4 = st.columns(4)
         c1.info(f"**Kelas:** {rs_data.get('kelas_rumah_sakit', 'N/A')}")
@@ -66,7 +66,7 @@ if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns
         # ==========================================
         # KARTU METRIK KOMPARATIF (DELTA)
         # ==========================================
-        st.markdown("### 📊 Komparasi Performa Terhadap Rata-rata Klaster")
+        st.markdown("### Komparasi Performa Terhadap Rata-rata Klaster")
         
         m1, m2, m3 = st.columns(3)
         
@@ -99,11 +99,11 @@ if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns
         # ==========================================
         # ANALISIS KEDUDUKAN & RADAR CHART (LAYOUT TENGAH)
         # ==========================================
-        st.markdown("### 📈 Analisis Kedudukan & Pemetaan Performa")
+        st.markdown("### Analisis Kedudukan & Pemetaan Performa")
         
         # Kedudukan ditaruh di atas sebagai banner info
         persentil = rs_data.get('persentil_digital_klaster', 0)
-        st.info(f"💡 Dalam klaster **{klaster_rs}**, pencapaian kematangan digital rumah sakit ini berhasil mengungguli **{persentil:.1f}%** rumah sakit lainnya.")
+        st.info(f"Dalam klaster **{klaster_rs}**, pencapaian kematangan digital rumah sakit ini berhasil mengungguli **{persentil:.1f}%** rumah sakit lainnya.")
         
         # Membuat 3 kolom untuk meletakkan chart tepat di tengah
         col_space1, col_chart, col_space2 = st.columns([1, 4, 1])
@@ -195,4 +195,4 @@ if not df_utama.empty and not df_profil.empty and 'provinsi' in df_utama.columns
             st.caption("<div style='text-align: center'>Grafik dinormalisasi 0-100 (Semakin luas area = Semakin baik performa). Arahkan kursor untuk melihat nilai asli.</div>", unsafe_allow_html=True)
 
 else:
-    st.error("⚠️ Dataset utama belum diperbarui. Pastikan skrip komputasi akhir di Jupyter Notebook telah dieksekusi.")
+    st.error("Dataset utama belum diperbarui. Pastikan skrip komputasi akhir di Jupyter Notebook telah dieksekusi.")

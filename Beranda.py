@@ -96,7 +96,7 @@ with col_temuan:
 st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
 
 # --- METHODOLOGY STEPS ---
-st.markdown("<div class='section-title'>Transparansi Jejak Audit Analitik</div>", unsafe_allow_html=True)
+st.markdown("<div class='section-title'>Bagaimana Analisis Ini Bekerja?</div>", unsafe_allow_html=True)
 
 step1, step2, step3 = st.columns(3)
 with step1:

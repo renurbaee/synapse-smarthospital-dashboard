@@ -48,7 +48,7 @@ col1, col2 = st.columns(2)
 with col1:
     st.markdown("""
     <div class="header-card">
-        <div class="header-title">🔍 Ruang Lingkup Analisis</div>
+        <div class="header-title">Ruang Lingkup Analisis</div>
         <div class="header-text">
             Fase preskriptif ini difokuskan secara eksklusif pada subset <b>74 rumah sakit</b> yang terperangkap di dalam klaster <i>Inefisiensi Ganda</i>.<br><br>
             Tujuannya adalah memfilter populasi tersebut guna mengekstrak segelintir fasilitas dengan tingkat kedaruratan operasional paling ekstrem agar intervensi kementerian dapat dieksekusi secara presisi dan tepat sasaran.
@@ -59,7 +59,7 @@ with col1:
 with col2:
     st.markdown("""
     <div class="header-card">
-        <div class="header-title">📘 Metodologi Pemeringkatan (Maksimal 12 Poin)</div>
+        <div class="header-title">Metodologi Pemeringkatan (Maksimal 12 Poin)</div>
         <div class="header-text">
             Menggunakan metode pembobotan Kuartil (<code>pd.qcut</code>) yang kebal terhadap anomali pencilan (<i>outliers</i>) pada data. Logika sistem penalti disusun sebagai berikut:
             <ul>
@@ -93,7 +93,7 @@ st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
 # ==========================================
 # 4. TEMUAN STRATEGIS & REKOMENDASI (3 KOTAK SERAGAM)
 # ==========================================
-st.markdown("### 📌 Rekomendasi Manajerial Kementerian Kesehatan")
+st.markdown("### Rekomendasi Manajerial Kementerian Kesehatan")
 
 st.markdown("""
 <div class="insight-box">

@@ -262,7 +262,7 @@ st.markdown("<div style='height:30px'></div>", unsafe_allow_html=True)
 # 3. EVALUASI & JUSTIFIKASI MODEL (INTERAKTIF)
 # ==========================================
 st.markdown("---")
-st.markdown("### 🛠️ Validasi Model Pemetaan Kuadran Strategis")
+st.markdown("### Validasi Model Pemetaan Kuadran Strategis")
 st.markdown("""
 Pemilihan empat profil klaster ditetapkan sebagai titik stabilitas terbaik antara validitas matematis dan relevansi taktis bisnis bagi pembuat kebijakan:
 *   **Evaluasi Inertia (Elbow Method):** Penurunan fluktuasi jarak dalam klaster (*Within-Cluster Sum of Squares*) mulai melandai secara drastis membentuk sudut siku. Dengan menetapkan **K=4**, model berhasil mencapai titik stabilitas optimal melalui metrik Inertia pada angka 399.9794. Menambah jumlah kelompok (K>4) setelah titik ini tidak lagi memberikan ekstraksi informasi operasional yang efisien.

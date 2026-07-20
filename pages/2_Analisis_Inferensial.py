@@ -47,7 +47,7 @@ st.markdown("---")
 # ==========================================
 # PEMBUATAN 4 TABS (ALUR CERITA DISESUAIKAN DENGAN LAPORAN)
 # ==========================================
-tab1, tab2, tab3, tab4 = st.tabs(["1. Ketimpangan Digital", "2. Realita Operasional", "3. Realita Kapital", "4. Kebocoran Investasi"])
+tab1, tab2, tab3, tab4 = st.tabs(["1\\. Ketimpangan Digital", "2\\. Realita Operasional", "3\\. Realita Kapital", "4\\. Kebocoran Investasi"])
 
 # ------------------------------------------
 # TAB 1: KETIMPANGAN DIGITAL (ANOVA & KRUSKAL)
@@ -55,7 +55,7 @@ tab1, tab2, tab3, tab4 = st.tabs(["1. Ketimpangan Digital", "2. Realita Operasio
 with tab1:
     st.markdown("### Uji Signifikansi Ketimpangan Digital Berdasarkan Kategori")
     
-    with st.expander("📘 Panduan Membaca Metrik Komparasi"):
+    with st.expander("Panduan Membaca Metrik Komparasi"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
         Mengingat jumlah sampel tergolong besar, pengujian distribusi normal menggunakan metode <b>Kolmogorov-Smirnov</b>. Setelah validasi asumsi terpenuhi, komparasi antar-kelompok diuji menggunakan parametrik <b>ANOVA</b> (<i>Analysis of Variance</i>) beserta validasi non-parametrik <b>Kruskal-Wallis</b>:
@@ -84,7 +84,7 @@ with tab1:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">📋 Temuan Strategis Ketimpangan Digital</div>
+            <div class="insight-title">Temuan Strategis Ketimpangan Digital</div>
             <div class="insight-text">
                 <ul>
                     <li><b>Jurang Kelas Layanan:</b> Pengujian statistik secara konsisten membuktikan adanya jurang digital yang tajam antar-kelas rumah sakit dengan <i>p-value</i> 0.00001, di mana tingkatan kelas layanan yang lebih tinggi secara mutlak mendominasi penguasaan teknologi.</li>
@@ -102,7 +102,7 @@ with tab1:
 with tab2:
     st.markdown("### A. Signifikansi Status Integrasi SatuSehat terhadap Kecepatan Layanan")
     
-    with st.expander("📘 Panduan Metrik Welch's T-Test"):
+    with st.expander("Panduan Metrik Welch's T-Test"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
         Kondisi sampel di lapangan mengalami asimetri drastis di mana kelompok Terhubung SatuSehat berjumlah <b>237 RS</b>, sedangkan yang Belum Terhubung hanya tersisa <b>39 RS</b>. Pengujian komparatif ini mengimplementasikan <b>Welch's T-Test</b> karena sifatnya yang sangat kebal (<i>robust</i>) terhadap sampel yang tidak seimbang guna mencegah pelanggaran asumsi kesamaan varians.
@@ -122,7 +122,7 @@ with tab2:
         
         st.markdown("""
         <div class="critical-box">
-            <div class="critical-title">🧱 Realita Ilusi SatuSehat</div>
+            <div class="critical-title">Realita Ilusi SatuSehat</div>
             <div class="critical-text">
                 Pengujian statistik komparatif terhadap metrik waktu respons rujukan menghasilkan <i>p-value</i> sebesar 0.71465 (jauh di atas 0.05). Angka signifikansi tersebut membuktikan secara empiris bahwa status integrasi SatuSehat <b>tidak memberikan percepatan layanan secara nyata</b> di lapangan. Fenomena ini menyingkap realita digitalisasi semu, di mana sekadar terhubung ke sistem pusat gagal memangkas birokrasi penanganan tanpa adanya peningkatan mutu teknologi internal secara menyeluruh.
             </div>
@@ -135,7 +135,7 @@ with tab2:
     
     st.markdown("### B. Batasan Dampak Transformasi Digital (Dikotomi Digital)")
     
-    with st.expander("📘 Panduan Metrik Korelasi Spearman"):
+    with st.expander("Panduan Metrik Korelasi Spearman"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
         Pengujian statistik diimplementasikan menggunakan metode korelasi <i>Rank-Order</i> Spearman guna mengakomodasi karakteristik distribusi data operasional yang asimetris serta rentan terhadap anomali pencilan. Arah korelasi negatif menunjukkan hubungan terbalik (contoh: skor kematangan naik, maka waktu tunggu turun).
@@ -158,7 +158,7 @@ with tab2:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">🚀 Limitasi Fisik Rumah Sakit</div>
+            <div class="insight-title">Limitasi Fisik Rumah Sakit</div>
             <div class="insight-text">
                 <ul>
                     <li><b>Akselerasi Layanan Valid:</b> Ekosistem digital terbukti secara nyata memangkas birokrasi penanganan rujukan, terindikasi dari korelasi negatif yang signifikan pada angka -0.281, di mana semakin tinggi kematangan teknologi maka waktu tunggu pasien menjadi semakin singkat.</li>
@@ -176,7 +176,7 @@ with tab2:
 with tab3:
     st.markdown("### Uji Faktor Penggerak Kematangan Digital (Regresi OLS HC3)")
     
-    with st.expander("📘 Panduan Membaca Metrik Koefisien Beta"):
+    with st.expander("Panduan Membaca Metrik Koefisien Beta"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
         Analisis regresi multivariat ini menggunakan pendekatan <i>robust standard error</i> HC3 untuk mengatasi heteroskedastisitas. Seluruh variabel telah distandardisasi ke dalam wujud <i>Z-Score</i> sehingga koefisien absolutnya dapat saling dikomparasikan secara adil guna menentukan kekuatan pengaruh paling dominan:
@@ -196,7 +196,7 @@ with tab3:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">🎯 Realita Dominasi Kapital</div>
+            <div class="insight-title">Realita Dominasi Kapital</div>
             <div class="insight-text">
                 <ul>
                     <li><b>Injeksi Pendanaan Mutlak:</b> Hasil pengujian memvalidasi bahwa alokasi anggaran teknologi memiliki kekuatan pengaruh paling dominan secara absolut dengan nilai koefisien beta sebesar 0.5797.</li>
@@ -210,7 +210,7 @@ with tab3:
         st.markdown("---")
         st.markdown("### Validasi Hubungan Bivariat Tambahan (Korelasi)")
         
-        with st.expander("📘 Panduan Membaca Metrik Korelasi"):
+        with st.expander("Panduan Membaca Metrik Korelasi"):
             st.markdown("""
             <div style='font-size: 13.5px; color: #334155;'>
             Mengukur seberapa kuat dua variabel bergerak bersamaan. Pengujian menggunakan korelasi Pearson untuk asumsi hubungan linier parametrik dan Spearman untuk distribusi asimetris non-parametrik:
@@ -233,7 +233,7 @@ with tab3:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">🔗 Pembuktian Ganda Kekuatan Modal</div>
+            <div class="insight-title">Pembuktian Ganda Kekuatan Modal</div>
             <div class="insight-text">
                 Pengujian korelasi bivariat di atas berfungsi sebagai lapis validasi tambahan guna memperkuat temuan regresi sebelumnya. Hasil pengujian Pearson dan Spearman secara konsisten menegaskan bahwa seluruh metrik investasi memiliki korelasi positif yang sangat kuat terhadap skor kematangan digital. Anggaran teknologi tahunan secara absolut mencatatkan kekuatan korelasi tertinggi, membuktikan secara bivariat bahwa fondasi utama keberhasilan digitalisasi rumah sakit terletak mutlak pada likuiditas kapital, bukan sekadar ketersediaan perangkat keras.
             </div>
@@ -303,7 +303,7 @@ with tab4:
         
         st.markdown("""
         <div class="critical-box">
-            <div class="critical-title">⚠️ Bukti Empiris Kebocoran Modal</div>
+            <div class="critical-title">Bukti Empiris Kebocoran Modal</div>
             <div class="critical-text">
                 Analisis spasial di atas secara nyata mengonfirmasi terjadinya kebocoran modal akibat lemahnya tata kelola manajerial. Fakta tersebut sekaligus memberikan peringatan keras kepada pembuat kebijakan bahwa <b>besarnya injeksi finansial tidak akan menjamin keberhasilan transformasi digital</b> apabila tidak diiringi dengan kesiapan struktural dan pengawasan operasional yang ketat. Seluruh rumah sakit pada area merah muda direkomendasikan untuk menjalani audit investigatif secara menyeluruh.
             </div>
