@@ -34,7 +34,7 @@ st.markdown("---")
 # ==========================================
 # BAGIAN 1: ALUR PENGERJAAN
 # ==========================================
-st.markdown("### 1. Rekam Jejak Pemodelan Analitik")
+st.markdown("### 1. Alur Pengerjaan Analisis")
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 st.markdown("""
