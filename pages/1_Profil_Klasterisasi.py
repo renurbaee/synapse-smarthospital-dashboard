@@ -21,9 +21,10 @@ tables = load_stat_tables()
 df_profil = tables.get('profil_klaster', pd.DataFrame())
 
 def get_tooltip_html(nama_klaster):
+    # Nama klaster pada logika pencarian dipertahankan sesuai format CSV asli
     if not df_profil.empty and nama_klaster in df_profil['Nama_Klaster'].values:
         row = df_profil[df_profil['Nama_Klaster'] == nama_klaster].iloc[0]
-        return f"<span style='color:#94a3b8;'>Agregasi Rata-rata ({int(row['jumlah_rs'])} RS):</span><br>• Skor Digital: <b>{row['skor_kematangan_digital']}</b><br>• BOR Keterisian: <b>{row['tingkat_keterisian_tempat_tidur_persen']}%</b><br>• Waktu Respons: <b>{row['rata_rata_waktu_respons_rujukan_menit']} menit</b>"
+        return f"<span style='color:#94a3b8;'>Agregasi Rata-rata ({int(row['jumlah_rs'])} Institusi):</span><br>• Skor Digital: <b>{row['skor_kematangan_digital']}</b><br>• BOR Keterisian: <b>{row['tingkat_keterisian_tempat_tidur_persen']}%</b><br>• Waktu Respons: <b>{row['rata_rata_waktu_respons_rujukan_menit']} menit</b>"
     return "Data agregasi tidak tersedia."
 
 # Injeksi CSS Khusus
@@ -49,7 +50,7 @@ st.markdown("""
         border-radius: 6px; 
         border: 1px solid #cbd5e1; 
         cursor: pointer; 
-        white-space: nowrap; /* Mencegah tombol terlipat */
+        white-space: nowrap; 
         transition: 0.2s ease; 
     }
     .stat-badge:hover { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
@@ -66,7 +67,6 @@ st.markdown("""
         position: absolute;
         z-index: 999;
         
-        /* Posisi di bawah tombol & rata kanan */
         top: 120%; 
         right: 0;
         
@@ -78,22 +78,21 @@ st.markdown("""
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     }
     
-    /* Panah Segitiga (Menghadap ke Atas, nempel ke tombol) */
+    /* Panah Segitiga */
     .stat-badge .tooltip-text::after {
         content: "";
         position: absolute;
-        bottom: 100%; /* Taruh di pucuk bubble */
-        right: 15px; /* Sejajar dengan badan tombol */
+        bottom: 100%; 
+        right: 15px; 
         border-width: 6px;
         border-style: solid;
         border-color: transparent transparent #1e293b transparent;
     }
     
-    /* Animasi saat dihover */
     .stat-badge:hover .tooltip-text {
         visibility: visible;
         opacity: 1;
-        top: 135%; /* Efek melayang turun */
+        top: 135%; 
     }
     
     /* Warna Klaster */
@@ -114,17 +113,16 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>📊 Profil Klasterisasi Rumah Sakit</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Memetakan rumah sakit ke dalam kuadran operasional menggunakan algoritma <b>K-Means Clustering</b> untuk mengidentifikasi kesenjangan antara kematangan digital dan efisiensi layanan rujukan.</p>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>📊 Profil Klasterisasi Institusi Medis</div>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Memetakan profil fasilitas kesehatan ke dalam empat kuadran operasional menggunakan algoritma <b>K-Means Clustering</b> guna mengidentifikasi kesenjangan antara adopsi teknologi dan efisiensi layanan fisik.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
 # 1. VISUALISASI UTAMA (3D INTERAKTIF)
 # ==========================================
-st.markdown("### Peta Spasial 3D: Kuadran Digitalisasi & Operasional")
+st.markdown("### Peta Spasial 3D: Kuadran Digitalisasi dan Operasional")
 
 if not df_utama.empty and 'nama_klaster' in df_utama.columns:
-    # Definisi warna custom untuk tiap klaster
     color_map = {
         'Ideal / Smart Hospital': '#2ca02c',       
         'Pseudo-Digital': '#1f77b4',               
@@ -132,7 +130,6 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         'Inefisiensi Ganda (Laggard)': '#d62728' 
     }
     
-    # Render Plotly 3D Scatter Plot
     fig_3d = px.scatter_3d(
         df_utama, 
         x='skor_kematangan_digital', 
@@ -144,7 +141,6 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
         hover_data={'nama_rumah_sakit': True, 'kelas_rumah_sakit': True, 'nama_klaster': False} 
     )
     
-    # Kustomisasi Layout dan Sumbu 3D
     fig_3d.update_layout(
         scene=dict(
             xaxis_title='Skor Digital',
@@ -158,13 +154,12 @@ if not df_utama.empty and 'nama_klaster' in df_utama.columns:
     
     st.plotly_chart(fig_3d, use_container_width=True)
 else:
-    st.warning("⚠️ Dataset utama untuk visualisasi 3D tidak ditemukan. Pastikan Notebook sudah dijalankan.")
+    st.warning("⚠️ Dataset utama untuk visualisasi 3D tidak ditemukan. Pastikan Notebook komputasi telah dieksekusi secara utuh.")
 
-# Teks Penjelasan dari User (Ditambah hint interaktif)
 st.markdown("""
 <div style='background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px; margin-top:8px;'>
     <p style='font-size:13.5px; color:#334155; line-height:1.6; margin:0;'>
-        <b>Analisis Tata Ruang Visual:</b> <i>(Grafik interaktif: Anda dapat memutar, memperbesar, dan mengarahkan kursor pada titik data)</i>. Proyeksi spasial 3D ini secara tegas memetakan empat klaster rumah sakit. Di area dasar-depan, gugusan Ideal tampil dengan skor digital matang dan respons cepat. Tepat di atasnya, kelompok Pseudo-Digital melayang tinggi sebagai bukti nyata birokrasi yang lambat (Sumbu Z) meskipun infrastruktur IT sudah memadai. Pada sisi belakang, kelompok Overcapacity menyebar menembus batas kritis ranjang fisik (Sumbu Y). Sementara itu, gugusan Inefisiensi Ganda bertumpuk di sudut kiri-atas (skor terendah, respons terlambat), mengonfirmasi posisinya sebagai area paling darurat. Tata ruang visual ini secara instan membongkar akar masalah yang berbeda di tiap klaster tanpa tumpang tindih.
+        <b>Analisis Tata Ruang Visual:</b> <i>(Grafik bersifat interaktif, Anda dapat memutar, memperbesar, serta mengarahkan kursor pada titik penyebaran data)</i>. Proyeksi spasial tiga dimensi ini secara tegas memetakan profil operasional institusi. Pada area dasar-depan, gugusan Ideal tampil menonjol dengan skor digital matang dan kecepatan respons optimal. Tepat di atasnya, kelompok Pseudo-Digital melayang tinggi sebagai bukti nyata birokrasi penanganan yang lambat (Sumbu Z) meskipun infrastruktur IT diklasifikasikan sangat memadai. Pada sisi kedalaman matriks, kelompok Overcapacity menyebar menembus batas kritis daya tampung ranjang fisik (Sumbu Y). Sementara itu, gugusan Inefisiensi Ganda bertumpuk padat di sudut kiri-atas akibat kombinasi skor digital terendah dan respons terlambat, mengonfirmasi statusnya sebagai area kedaruratan tertinggi.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -182,14 +177,14 @@ with col1:
     st.markdown(f"""
     <div class="cluster-card c-ideal">
         <div class="card-header">
-            <div class="cluster-title">🌟 1. Ideal / Smart Hospital</div>
+            <div class="cluster-title">🌟 1. Ideal (Smart Hospital)</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Ideal / Smart Hospital')}</span>
             </div>
         </div>
         <div class="cluster-desc">
-            Rumah sakit dengan kematangan digital optimal. Investasi IT dan manajemen SDM berhasil menekan waktu respons rujukan secara signifikan dengan tingkat keterisian (BOR) yang stabil.
+            Institusi dengan standar keseimbangan optimal. Injeksi investasi digital dan manajemen operasional berhasil dikonversi menjadi waktu penanganan rujukan tercepat dengan tingkat keterisian bangsal yang stabil.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -204,7 +199,7 @@ with col1:
             </div>
         </div>
         <div class="cluster-desc">
-            Mengalami sindrom "Ilusi Kepatuhan". Memiliki infrastruktur IT canggih dan terhubung SatuSehat, namun efisiensi layanan belum meningkat akibat hambatan adaptasi proses bisnis (Brainware).
+            Kelompok anomali yang terjebak pada ilusi administratif. Skor digital mencatatkan angka tertinggi, namun gagal dikonversi menjadi efisiensi layanan akibat lambatnya waktu respons rujukan pasien di lapangan.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -220,7 +215,7 @@ with col2:
             </div>
         </div>
         <div class="cluster-desc">
-            Ketergantungan ekstrim pada efisiensi manual SDM. Layanan rujukan tetap cepat meski dukungan infrastruktur digital masih minim, sangat rentan terhadap <i>burnout</i> jika volume pasien melonjak.
+            Mengindikasikan krisis beban fisik ekstrem dengan lonjakan rasio keterisian tertinggi. Institusi pada kuadran ini menuntut ekspansi fasilitas bangsal darurat dan penambahan dokter jaga, bukan instalasi perangkat lunak baru.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -228,14 +223,14 @@ with col2:
     st.markdown(f"""
     <div class="cluster-card c-laggard">
         <div class="card-header">
-            <div class="cluster-title">🚨 4. Inefisiensi Ganda (Laggard)</div>
+            <div class="cluster-title">🚨 4. Inefisiensi Ganda</div>
             <div class="stat-badge">
                 Lihat Profil Statistik ⓘ
                 <span class="tooltip-text">{get_tooltip_html('Inefisiensi Ganda (Laggard)')}</span>
             </div>
         </div>
         <div class="cluster-desc">
-            Kondisi paling kritis. Infrastruktur digital sangat tertinggal disertai waktu respons rujukan yang lambat dan kapasitas ruangan yang selalu penuh. Target prioritas intervensi afirmatif!
+            Kondisi kegagalan sistemik terburuk. Infrastruktur digital sangat tertinggal beriringan dengan durasi penanganan paling lambat di tengah keterisian ruang yang padat. Target mutlak prioritas intervensi afirmatif.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -246,11 +241,11 @@ st.markdown("<div style='height:30px'></div>", unsafe_allow_html=True)
 # 3. EVALUASI & JUSTIFIKASI MODEL (INTERAKTIF)
 # ==========================================
 st.markdown("---")
-st.markdown("### 🛠️ Validasi Model: Mengapa Memilih K=4?")
+st.markdown("### 🛠️ Validasi Model Pemetaan Kuadran Strategis")
 st.markdown("""
-Pemilihan jumlah klaster ($K=4$) tidak dilakukan secara acak, melainkan didasarkan pada perhitungan matematis objektif untuk menyeimbangkan validitas statistik dan interpretasi bisnis:
-*   **Metode Elbow (Inertia):** Penurunan *Within-Cluster Sum of Square* (WCSS) mulai melandai secara signifikan (membentuk siku) pada titik $K=4$. Menambah klaster setelah titik ini tidak lagi memberikan variansi informasi yang efisien.
-*   **Silhouette Score:** Titik $K=4$ mempertahankan nilai kohesi (kedekatan intra-klaster) dan separasi (jarak antar-klaster) yang solid. Secara konteks, pembagian 4 klaster paling ideal untuk merepresentasikan 4 kuadran matriks strategi bisnis (Tinggi/Rendah Digital vs Tinggi/Rendah Efisiensi).
+Pemilihan empat profil klaster ditetapkan sebagai titik stabilitas terbaik antara validitas matematis dan relevansi taktis bisnis bagi pembuat kebijakan:
+*   **Evaluasi Inertia (Elbow Method):** Penurunan fluktuasi jarak dalam klaster (*Within-Cluster Sum of Squares*) mulai melandai secara drastis membentuk sudut siku. Dengan menetapkan **K=4**, model berhasil mencapai titik stabilitas optimal melalui metrik Inertia pada angka 399.9794. Menambah jumlah kelompok (K>4) setelah titik ini tidak lagi memberikan ekstraksi informasi operasional yang efisien.
+*   **Evaluasi Silhouette Score:** Walaupun konfigurasi biner (K=2) secara matematis murni menghasilkan skor kohesi tertinggi, segmentasi sempit tersebut terbukti tidak memberikan wawasan taktis yang dapat dieksekusi secara nyata di lapangan. Dengan mempertahankan **K=4**, model tetap terbukti mampu menjaga validitas kedekatan data secara solid melalui raihan skor 0.2372, sekaligus memberikan arsitektur matriks yang memadai untuk membedah empat kuadran permasalahan rumah sakit.
 """)
 
 # Render Grafik Evaluasi secara Interaktif dari CSV
@@ -275,4 +270,4 @@ try:
         st.plotly_chart(fig_sil, use_container_width=True)
         
 except FileNotFoundError:
-    st.info("💡 Data metrik evaluasi belum ditemukan di folder output.")
+    st.info("💡 Berkas metrik evaluasi komputasi belum ditemukan pada direktori utama.")

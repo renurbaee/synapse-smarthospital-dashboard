@@ -40,28 +40,28 @@ st.markdown("""
 # ==========================================
 # HEADER HALAMAN
 # ==========================================
-st.markdown("<div class='section-title' style='margin-top:0;'>🔬 Analisis Inferensial & Uji Hipotesis</div>", unsafe_allow_html=True)
-st.markdown("<p style='color:#64748b; font-size:14.5px;'>Validasi statistik untuk memetakan disrupsi struktural, uji kepatuhan, serta pengaruh investasi terhadap efisiensi operasional rumah sakit.</p>", unsafe_allow_html=True)
+st.markdown("<div class='section-title' style='margin-top:0;'>🔬 Analisis Inferensial dan Uji Hipotesis</div>", unsafe_allow_html=True)
+st.markdown("<p style='color:#64748b; font-size:14.5px;'>Validasi statistik multivariat guna memetakan disrupsi struktural, uji kepatuhan integrasi, serta evaluasi pengaruh investasi terhadap efisiensi operasional institusi medis.</p>", unsafe_allow_html=True)
 st.markdown("---")
 
 # ==========================================
-# PEMBUATAN 4 TABS (ALUR CERITA BARU)
+# PEMBUATAN 4 TABS (ALUR CERITA DISESUAIKAN DENGAN LAPORAN)
 # ==========================================
-tab1, tab2, tab3, tab4 = st.tabs(["🏢 1. Kesenjangan Struktural", "🏥 2. Dampak Operasional", "💰 3. Faktor Investasi", "🎯 4. Akar Masalah"])
+tab1, tab2, tab3, tab4 = st.tabs(["🏢 1. Ketimpangan Digital", "🏥 2. Realita Operasional", "💰 3. Realita Kapital", "🎯 4. Kebocoran Investasi"])
 
 # ------------------------------------------
-# TAB 1: KESENJANGAN KELAS & KEPEMILIKAN
+# TAB 1: KETIMPANGAN DIGITAL (ANOVA & KRUSKAL)
 # ------------------------------------------
 with tab1:
-    st.markdown("### Uji Ketimpangan Kematangan Digital (ANOVA)")
+    st.markdown("### Uji Signifikansi Ketimpangan Digital Berdasarkan Kategori")
     
-    with st.expander("📘 Panduan Membaca Metrik: Kolmogorov-Smirnov & ANOVA"):
+    with st.expander("📘 Panduan Membaca Metrik Komparasi"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
-        Karena jumlah sampel tergolong besar (N > 50), pengujian distribusi normal menggunakan <b>Kolmogorov-Smirnov (KS)</b> yang jauh lebih <i>robust</i>. Setelah data terbukti normal (p-value > 0.05), komparasi menggunakan <b>Analysis of Variance (ANOVA)</b>:
+        Mengingat jumlah sampel tergolong besar, pengujian distribusi normal menggunakan metode <b>Kolmogorov-Smirnov</b>. Setelah validasi asumsi terpenuhi, komparasi antar-kelompok diuji menggunakan parametrik <b>ANOVA</b> (<i>Analysis of Variance</i>) beserta validasi non-parametrik <b>Kruskal-Wallis</b>:
         <ul>
-            <li><b><span style='color:#16a34a; font-weight:bold;'>P-Value < 0.05:</span></b> Signifikan. Terdapat perbedaan nyata/ketimpangan yang terbukti secara statistik.</li>
-            <li><b><span style='color:#dc2626; font-weight:bold;'>P-Value &ge; 0.05:</span></b> Tidak signifikan. Kategori tersebut memiliki rata-rata performa yang setara/seimbang.</li>
+            <li><b><span style='color:#16a34a; font-weight:bold;'>P-value < 0.05:</span></b> Signifikan. Terdapat perbedaan nyata atau ketimpangan yang terbukti secara statistik antar-kelompok.</li>
+            <li><b><span style='color:#dc2626; font-weight:bold;'>P-value &ge; 0.05:</span></b> Tidak signifikan. Kategori tersebut secara empiris memiliki rata-rata performa yang setara.</li>
         </ul>
         </div>
         """, unsafe_allow_html=True)
@@ -84,29 +84,28 @@ with tab1:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">📋 Temuan Strategis</div>
+            <div class="insight-title">📋 Temuan Strategis Ketimpangan Digital</div>
             <div class="insight-text">
                 <ul>
-                    <li><b>Jurang Kelas Layanan (Digital Divide):</b> Pengelompokan Kelas RS secara mutlak menunjukkan ketimpangan (P-Value 0.00001). Ini membuktikan bahwa kasta rumah sakit (Tipe A hingga D) secara sistemik menciptakan jurang kesiapan digital yang tajam.</li>
-                    <li><b>Mitos Kepemilikan:</b> Sebaliknya, uji instansi Swasta vs Pemerintah tidak signifikan secara statistik (P-Value 0.39073). Fakta ini menepis mitos: instansi Swasta maupun Pemerintah nyatanya memiliki tingkat adopsi teknologi yang <b>setara</b>. Masalahnya bukan pada <i>siapa pemiliknya</i>, melainkan <i>apa kelas/skalanya</i>.</li>
+                    <li><b>Jurang Kelas Layanan:</b> Pengujian statistik secara konsisten membuktikan adanya jurang digital yang tajam antar-kelas rumah sakit dengan <i>p-value</i> 0.00001, di mana tingkatan kelas layanan yang lebih tinggi secara mutlak mendominasi penguasaan teknologi.</li>
+                    <li><b>Menepis Mitos Kepemilikan:</b> Sebaliknya, pengujian berdasarkan kepemilikan menghasilkan <i>p-value</i> 0.39073, yang mengindikasikan tidak adanya perbedaan signifikan antar-latar belakang instansi. Fakta empiris ini secara lugas menepis mitos bahwa institusi swasta selalu lebih unggul secara teknologi.</li>
                 </ul>
             </div>
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.warning("Menunggu data output/tabel_uji_beda_kematangan.csv")
+        st.warning("Menunggu injeksi data pada tabel uji komparasi kematangan.")
 
 # ------------------------------------------
-# TAB 2: DAMPAK OPERASIONAL & SATUSEHAT
+# TAB 2: REALITA OPERASIONAL (ILUSI SATUSEHAT & DIKOTOMI DIGITAL)
 # ------------------------------------------
 with tab2:
-    st.markdown("### A. Uji Dampak Status Terhubung SatuSehat")
+    st.markdown("### A. Signifikansi Status Integrasi SatuSehat terhadap Kecepatan Layanan")
     
-    with st.expander("📘 Panduan Metrik: Welch's T-Test (Unbalanced Data)"):
+    with st.expander("📘 Panduan Metrik Welch's T-Test"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
-        Kondisi sampel di lapangan mengalami ketimpangan drastis: Instansi Terhubung berjumlah <b>237 RS</b>, sedangkan yang Belum Terhubung hanya tersisa <b>39 RS</b>. Penggunaan T-Test standar akan memicu bias kesamaan varians.
-        Oleh karena itu, pengujian komparatif ini menggunakan <b>Welch's T-Test</b> karena sangat kebal (*robust*) terhadap sampel yang *highly unbalanced*. Jika <b>P-Value < 0.05</b>, barulah terbukti bahwa status SatuSehat benar-benar mempercepat birokrasi layanan.
+        Kondisi sampel di lapangan mengalami asimetri drastis di mana kelompok Terhubung SatuSehat berjumlah <b>237 RS</b>, sedangkan yang Belum Terhubung hanya tersisa <b>39 RS</b>. Pengujian komparatif ini mengimplementasikan <b>Welch's T-Test</b> karena sifatnya yang sangat kebal (<i>robust</i>) terhadap sampel yang tidak seimbang guna mencegah pelanggaran asumsi kesamaan varians.
         </div>
         """, unsafe_allow_html=True)
         
@@ -123,24 +122,23 @@ with tab2:
         
         st.markdown("""
         <div class="critical-box">
-            <div class="critical-title">🧱 Realita "Pseudo-Digitalization" (Digitalisasi Kosmetik)</div>
+            <div class="critical-title">🧱 Realita Ilusi SatuSehat</div>
             <div class="critical-text">
-                Berdasarkan uji Welch (p-value 0.71465 > 0.05), secara statistik <b>tidak terdapat perbedaan kecepatan operasional yang bermakna</b> antara RS yang terhubung SatuSehat maupun yang tidak. Selisih ~1.4 menit murni terjadi akibat fluktuasi acak.
-                <br><br><b>Kesimpulan:</b> Status biner "Terhubung" masih sebatas pemenuhan kewajiban regulasi di atas kertas. Untuk memangkas antrean rujukan, Kemenkes harus mendorong perbaikan kualitas <b>Sistem IT Internal (Skor Kematangan)</b>, bukan sekadar memburu "centang hijau" integrasi eksternal.
+                Pengujian statistik komparatif terhadap metrik waktu respons rujukan menghasilkan <i>p-value</i> sebesar 0.71465 (jauh di atas 0.05). Angka signifikansi tersebut membuktikan secara empiris bahwa status integrasi SatuSehat <b>tidak memberikan percepatan layanan secara nyata</b> di lapangan. Fenomena ini menyingkap realita digitalisasi semu, di mana sekadar terhubung ke sistem pusat gagal memangkas birokrasi penanganan tanpa adanya peningkatan mutu teknologi internal secara menyeluruh.
             </div>
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.warning("Menunggu data output/tabel_dampak_satusehat.csv")
+        st.warning("Menunggu injeksi data pada tabel dampak integrasi.")
     
     st.markdown("---")
     
-    st.markdown("### B. Uji Signifikansi Kematangan Digital Terhadap Layanan")
+    st.markdown("### B. Batasan Dampak Transformasi Digital (Dikotomi Digital)")
     
-    with st.expander("📘 Panduan Metrik: Korelasi Spearman & P-Value"):
+    with st.expander("📘 Panduan Metrik Korelasi Spearman"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
-        Mengukur kekuatan hubungan (*Spearman &rho;*). Jika angka negatif (-), berarti hubungan terbalik (Kematangan digital naik, waktu tunggu rujukan turun). Jika <b>P-Value < 0.05</b>, hubungan tersebut terbukti valid bukan karena kebetulan.
+        Pengujian statistik diimplementasikan menggunakan metode korelasi <i>Rank-Order</i> Spearman guna mengakomodasi karakteristik distribusi data operasional yang asimetris serta rentan terhadap anomali pencilan. Arah korelasi negatif menunjukkan hubungan terbalik (contoh: skor kematangan naik, maka waktu tunggu turun).
         </div>
         """, unsafe_allow_html=True)
 
@@ -160,37 +158,70 @@ with tab2:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">🚀 Dampak Internal & Batas Kemampuan (The Physical Limit)</div>
+            <div class="insight-title">🚀 Limitasi Fisik Institusi Kesehatan</div>
             <div class="insight-text">
                 <ul>
-                    <li><b>Akselerasi Layanan Valid:</b> Berbeda dengan sekadar integrasi luar (SatuSehat), perbaikan Kematangan Digital Internal secara terukur mampu <b>mempercepat waktu rujukan</b> secara signifikan (P-Value 0.00001, korelasi negatif).</li>
-                    <li><b>Krisis Infrastruktur:</b> Tingginya skor digital (p-value merah > 0.05) terbukti tidak mampu menyelesaikan krisis <i>overcapacity</i> fisik (Lama Inap/BOR). Masalah ruang kepenuhan murni karena defisit ranjang/dokter, <b>bukan</b> hal yang bisa diselesaikan sekadar dengan aplikasi canggih.</li>
+                    <li><b>Akselerasi Layanan Valid:</b> Ekosistem digital terbukti secara nyata memangkas birokrasi penanganan rujukan, terindikasi dari korelasi negatif yang signifikan pada angka -0.281, di mana semakin tinggi kematangan teknologi maka waktu tunggu pasien menjadi semakin singkat.</li>
+                    <li><b>Krisis Beban Ekstrem:</b> Pada spektrum sebaliknya, kecanggihan sistem informasi terbukti <b>gagal mengintervensi efisiensi beban fisik</b> fasilitas kesehatan. Hal tersebut divalidasi oleh tidak adanya hubungan yang signifikan terhadap durasi lama rawat inap (LOS) serta persentase keterisian bangsal (BOR). Krisis kepenuhan ranjang murni merupakan defisit infrastruktur medis dasar.</li>
                 </ul>
             </div>
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.warning("Menunggu data output/tabel_korelasi_operasional.csv")
+        st.warning("Menunggu injeksi data pada tabel korelasi metrik operasional.")
 
 # ------------------------------------------
-# TAB 3: KORELASI INVESTASI & ROI GAP (BARU)
+# TAB 3: REALITA KAPITAL (REGRESI MULTIVARIAT & KORELASI)
 # ------------------------------------------
 with tab3:
-    st.markdown("### A. Uji Faktor Pendorong Kematangan Digital")
+    st.markdown("### Uji Faktor Penggerak Kematangan Digital (Regresi OLS HC3)")
     
-    with st.expander("📘 Panduan Membaca Metrik: Korelasi (Pearson & Spearman)"):
+    with st.expander("📘 Panduan Membaca Metrik Koefisien Beta"):
         st.markdown("""
         <div style='font-size: 13.5px; color: #334155;'>
-        Mengukur seberapa kuat dua variabel bergerak bersamaan.
+        Analisis regresi multivariat ini menggunakan pendekatan <i>robust standard error</i> HC3 untuk mengatasi heteroskedastisitas. Seluruh variabel telah distandardisasi ke dalam wujud <i>Z-Score</i> sehingga koefisien absolutnya dapat saling dikomparasikan secara adil guna menentukan kekuatan pengaruh paling dominan:
         <ul>
-            <li><b>0.80 s.d 1.00:</b> Sangat Kuat <i>(Pergerakan variabel hampir identik)</i></li>
-            <li><b>0.60 s.d 0.79:</b> Kuat</li>
-            <li><b>0.40 s.d 0.59:</b> Sedang</li>
+            <li><b>Koefisien Beta (<code>Koefisien_Beta</code>):</b> Semakin besar nilai absolutnya, semakin dominan daya ungkit prediktor tersebut.</li>
+            <li><b>Signifikansi (<code>P_Value</code>):</b> Jika <i>p-value</i> < 0.05, variabel terbukti berdampak signifikan secara statistik.</li>
         </ul>
         </div>
         """, unsafe_allow_html=True)
     
+    if not df_regresi.empty:
+        st.dataframe(
+            df_regresi.style.format(precision=4),
+            use_container_width=True,
+            hide_index=True
+        )
+        
+        st.markdown("""
+        <div class="insight-box">
+            <div class="insight-title">🎯 Realita Dominasi Kapital</div>
+            <div class="insight-text">
+                <ul>
+                    <li><b>Injeksi Pendanaan Mutlak:</b> Hasil pengujian memvalidasi bahwa alokasi anggaran teknologi memiliki kekuatan pengaruh paling dominan secara absolut dengan nilai koefisien beta sebesar 0.5797.</li>
+                    <li><b>Hierarki Prioritas:</b> Kekuatan finansial terbukti memegang peranan krusial yang jauh melampaui variabel fisik berupa pengadaan infrastruktur perangkat cerdas (0.2798) serta kesiapan operasional dari staf teknisi (0.1897). Ketersediaan perangkat tidak akan mampu mendorong kematangan optimal tanpa ditopang oleh injeksi pendanaan yang proporsional.</li>
+                </ul>
+            </div>  
+        </div>
+        """, unsafe_allow_html=True)
+
     if not df_korelasi_inv.empty:
+        st.markdown("---")
+        st.markdown("### Validasi Hubungan Bivariat Tambahan (Korelasi)")
+        
+        with st.expander("📘 Panduan Membaca Metrik Korelasi"):
+            st.markdown("""
+            <div style='font-size: 13.5px; color: #334155;'>
+            Mengukur seberapa kuat dua variabel bergerak bersamaan. Pengujian menggunakan korelasi Pearson untuk asumsi hubungan linier parametrik dan Spearman untuk distribusi asimetris non-parametrik:
+            <ul>
+                <li><b>0.80 hingga 1.00:</b> Sangat Kuat (Pergerakan variabel hampir identik)</li>
+                <li><b>0.60 hingga 0.79:</b> Kuat</li>
+                <li><b>0.40 hingga 0.59:</b> Sedang</li>
+            </ul>
+            </div>
+            """, unsafe_allow_html=True)
+            
         st.dataframe(
             df_korelasi_inv.style.format({
                 'Pearson_r': '{:.3f}',
@@ -202,30 +233,25 @@ with tab3:
         
         st.markdown("""
         <div class="insight-box">
-            <div class="insight-title">📋 Ringkasan Eksekutif</div>
+            <div class="insight-title">🔗 Pembuktian Ganda Kekuatan Modal</div>
             <div class="insight-text">
-                <ul>
-                    <li><b>Padat Modal <i>(Capital Intensive)</i>:</b> Anggaran IT Tahunan merupakan prediktor paling dominan terhadap skor kematangan digital (Pearson 0.821).</li>
-                    <li><b>Hierarki Prioritas:</b> Infrastruktur fisik (Perangkat IoT, r = 0.656) berada di lapis kedua, disusul ketersediaan SDM (Staf IT, r = 0.539). Transformasi digital RS sangat bergantung pada kekuatan finansial.</li>
-                </ul>
+                Pengujian korelasi bivariat di atas berfungsi sebagai lapis validasi tambahan guna memperkuat temuan regresi sebelumnya. Hasil pengujian Pearson dan Spearman secara konsisten menegaskan bahwa seluruh metrik investasi memiliki korelasi positif yang sangat kuat terhadap skor kematangan digital. Anggaran teknologi tahunan secara absolut mencatatkan kekuatan korelasi tertinggi, membuktikan secara bivariat bahwa fondasi utama keberhasilan digitalisasi institusi kesehatan terletak mutlak pada likuiditas kapital, bukan sekadar ketersediaan perangkat keras.
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("---")
-    
-    # ------------------------------------------
-    # BAGIAN B: INVESTMENT-TO-MATURITY GAP
-    # ------------------------------------------
-    st.markdown("### B. Audit Inefisiensi Anggaran (Investment-to-Maturity Gap)")
-    st.markdown("<p style='font-size: 14px; color: #475569;'>Visualisasi di bawah memetakan efisiensi modal terhadap hasil digitalisasi. Arahkan kursor pada area <b>blok merah muda (Kuadran Inefisiensi)</b> untuk melihat institusi yang menyerap anggaran di atas rata-rata namun menghasilkan skor digital di bawah rata-rata.</p>", unsafe_allow_html=True)
+# ------------------------------------------
+# TAB 4: KEBOCORAN INVESTASI (ROI GAP)
+# ------------------------------------------
+with tab4:
+    st.markdown("### Audit Kuadran Inefisiensi Anggaran Teknologi")
+    st.markdown("<p style='font-size: 14px; color: #475569;'>Visualisasi di bawah memetakan efisiensi injeksi modal terhadap hasil kematangan digital (<i>Investment-to-Maturity Gap</i>). Arahkan kursor pada area <b>blok merah muda</b> untuk melihat daftar institusi yang menyerap alokasi pendanaan jauh di atas rata-rata nasional namun secara paradoks mencatatkan skor digital di bawah rata-rata keseluruhan.</p>", unsafe_allow_html=True)
     
     # 1. Render Plotly Interaktif
     if not df_roi_scatter.empty:
         avg_budget = df_roi_scatter['anggaran_it_tahunan_juta_rupiah'].mean()
         avg_score = df_roi_scatter['skor_kematangan_digital'].mean()
         
-        # Buat Scatter Plot
         fig = px.scatter(
             df_roi_scatter, 
             x='anggaran_it_tahunan_juta_rupiah', 
@@ -240,12 +266,11 @@ with tab3:
             },
             color_discrete_sequence=px.colors.qualitative.Set1,
             labels={
-                'anggaran_it_tahunan_juta_rupiah': 'Anggaran IT Tahunan (Juta Rupiah)',
+                'anggaran_it_tahunan_juta_rupiah': 'Alokasi Anggaran Tahunan',
                 'skor_kematangan_digital': 'Skor Kematangan Digital'
             }
         )
         
-        # Tambah garis rata-rata (Threshold)
         fig.add_vline(x=avg_budget, line_dash="dash", line_color="red", 
                       annotation_text=f"Rata-rata (Rp {avg_budget:.1f} Juta)", 
                       annotation_position="top right")
@@ -253,7 +278,6 @@ with tab3:
                       annotation_text=f"Rata-rata Skor ({avg_score:.1f})", 
                       annotation_position="bottom right")
         
-        # Tambah blok warna merah muda (Kuadran Inefisiensi)
         fig.add_shape(
             type="rect",
             x0=avg_budget, y0=df_roi_scatter['skor_kematangan_digital'].min() - 5,
@@ -266,7 +290,7 @@ with tab3:
 
     # 2. Render Tabel Top 5
     if not df_roi_gap.empty:
-        st.markdown("**Tabel Peringkat 5 Institusi Paling Inefisien (Indeks ROI Terendah):**")
+        st.markdown("**Rincian Fasilitas Kesehatan pada Kuadran Inefisiensi Terparah:**")
         st.dataframe(
             df_roi_gap.style.format({
                 'anggaran_it_tahunan_juta_rupiah': 'Rp {:.1f} Juta',
@@ -279,50 +303,12 @@ with tab3:
         
         st.markdown("""
         <div class="critical-box">
-            <div class="critical-title">⚠️ Bukti Empiris "Bakar Uang" (Inefisiensi Kapital)</div>
+            <div class="critical-title">⚠️ Bukti Empiris Kebocoran Modal</div>
             <div class="critical-text">
-                Meski regresi pada tab selanjutnya membuktikan anggaran adalah faktor terkuat, analisis ROI ini memberikan <i>warning</i> yang keras: <b>Injeksi finansial tidak otomatis menjamin suksesnya digitalisasi tanpa tata kelola (governance) yang ketat.</b>
-                <br><br>Institusi di dalam kuadran merah muda menderita kelumpuhan penyerapan teknologi (<i>Gap Investasi</i>). Kemenkes direkomendasikan melakukan audit investigatif terhadap daftar anomali ini untuk membongkar <i>bottleneck</i> struktural sebelum pencairan anggaran periode selanjutnya disetujui.
+                Analisis spasial di atas secara nyata mengonfirmasi terjadinya kebocoran modal akibat lemahnya tata kelola manajerial. Fakta tersebut sekaligus memberikan peringatan keras kepada pembuat kebijakan bahwa <b>besarnya injeksi finansial tidak akan menjamin keberhasilan transformasi digital</b> apabila tidak diiringi dengan kesiapan struktural dan pengawasan operasional yang ketat. Seluruh institusi pada area merah muda direkomendasikan untuk menjalani audit investigatif secara menyeluruh.
             </div>
         </div>
         """, unsafe_allow_html=True)
         
     if df_roi_scatter.empty and df_roi_gap.empty:
-        st.warning("Menunggu data output/tabel_roi_gap.csv dan data_roi_scatter.csv")
-
-# ------------------------------------------
-# TAB 4: REGRESI MULTIVARIAT
-# ------------------------------------------
-with tab4:
-    st.markdown("### Uji Pengaruh Prediktor Utama (Regresi Multivariat)")
-    
-    with st.expander("📘 Panduan Membaca Metrik: Koefisien Regresi"):
-        st.markdown("""
-        <div style='font-size: 13.5px; color: #334155;'>
-        Karena data telah disetarakan skalanya (Z-Score), Anda dapat membandingkan daya ungkit antar variabel secara langsung:
-        <ul>
-            <li><b>Koefisien Beta (<code>Koefisien_Beta</code>):</b> Semakin besar nilai absolutnya, semakin dominan pengaruhnya.</li>
-            <li><b>Signifikansi (<code>P_Value</code>):</b> Jika < 0.05, variabel terbukti signifikan untuk kebijakan.</li>
-        </ul>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    if not df_regresi.empty:
-        st.dataframe(
-            df_regresi.style.format(precision=4),
-            use_container_width=True,
-            hide_index=True
-        )
-        
-        st.markdown("""
-        <div class="insight-box">
-            <div class="insight-title">🎯 Rekomendasi Manajerial</div>
-            <div class="insight-text">
-                <ul>
-                    <li><b>Validasi Prediktor:</b> Ketiga variabel pendorong (Anggaran, IoT, Staf IT) tervalidasi mutlak memiliki pengaruh signifikan (P_Value = 0.000 < 0.05).</li>
-                    <li><b>Bobot Pengaruh:</b> <b>Anggaran IT</b> merupakan daya ungkit terbesar (Koefisien Beta: 0.5797), disusul <b>IoT</b> (0.2798), dan <b>SDM IT</b> (0.1897).</li>
-                    <li><b>Strategi Eksekusi:</b> Kebijakan harus holistik. Guyuran anggaran wajib diprioritaskan, namun penyediaan <i>hardware</i> dan rekrutmen talenta IT harus dieksekusi berbarengan untuk ROI optimal.</li>
-                </ul>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.warning("Menunggu injeksi data pada tabel sebaran investasi.")
