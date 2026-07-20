@@ -102,7 +102,7 @@ step1, step2, step3 = st.columns(3)
 with step1:
     st.markdown("""
     <div class="step-card" style="border-top-color: #185FA5;">
-        <div class="step-num">Modul 1</div>
+        <div class="step-num">Tahap 1</div>
         <div class="step-title">Validasi Inferensial</div>
         <div class="step-desc">Menerapkan <b>Regresi OLS HC3</b> dan korelasi <b>Spearman</b> untuk membuktikan dampak nyata kapital serta keterbatasan transformasi digital secara presisi.</div>
     </div>
@@ -110,7 +110,7 @@ with step1:
 with step2:
     st.markdown("""
     <div class="step-card" style="border-top-color: #0f766e;">
-        <div class="step-num">Modul 2</div>
+        <div class="step-num">Tahap 2</div>
         <div class="step-title">Segmentasi Kuadran</div>
         <div class="step-desc">Mengeksekusi algoritma <b>K-Means</b> guna membedah fasilitas kesehatan ke dalam empat profil operasional berskala makro.</div>
     </div>
@@ -118,7 +118,7 @@ with step2:
 with step3:
     st.markdown("""
     <div class="step-card" style="border-top-color: #d05a4e;">
-        <div class="step-num">Modul 3</div>
+        <div class="step-num">Tahap 3</div>
         <div class="step-title">Skor Preskriptif</div>
         <div class="step-desc">Mengkalkulasi komposit kedaruratan berbasis pembobotan <b>Kuartil</b> guna mengunci daftar spesifik rumah sakit yang wajib menerima injeksi dana darurat.</div>
     </div>
